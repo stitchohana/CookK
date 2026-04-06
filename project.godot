@@ -13,7 +13,7 @@ config_version=5
 config/name="CookM"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
-run/main_scene="res://scenes/ui/cookm_ui_prototype.tscn"
+run/main_scene="res://scenes/demo/cook_demo.tscn"
 
 [display]
 

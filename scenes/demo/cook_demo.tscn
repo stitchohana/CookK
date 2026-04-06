@@ -1,0 +1,607 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Theme" path="res://theme/cookm_ui_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/demo/cook_demo.gd" id="2_script"]
+
+[node name="CookDemo" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.054902, 0.0470588, 0.0431373, 1)
+
+[node name="SafeArea" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RootLayout" type="VBoxContainer" parent="SafeArea"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HeaderBar" type="HBoxContainer" parent="SafeArea/RootLayout"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleBlock" type="VBoxContainer" parent="SafeArea/RootLayout/HeaderBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="SafeArea/RootLayout/HeaderBar/TitleBlock"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "烤冷面 Demo"
+
+[node name="StatusValue" type="Label" parent="SafeArea/RootLayout/HeaderBar/TitleBlock"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.988235, 0.768627, 0.47451, 1)
+text = "拖拽 面饼"
+
+[node name="MetaBlock" type="VBoxContainer" parent="SafeArea/RootLayout/HeaderBar"]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ProgressValue" type="Label" parent="SafeArea/RootLayout/HeaderBar/MetaBlock"]
+layout_mode = 2
+horizontal_alignment = 2
+text = "0 / 10"
+
+[node name="ResultValue" type="Label" parent="SafeArea/RootLayout/HeaderBar/MetaBlock"]
+layout_mode = 2
+horizontal_alignment = 2
+text = "进行中"
+
+[node name="ResetButton" type="Button" parent="SafeArea/RootLayout/HeaderBar"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "重置"
+
+[node name="StepStrip" type="HBoxContainer" parent="SafeArea/RootLayout"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="StepPill0" type="PanelContainer" parent="SafeArea/RootLayout/StepStrip"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StepLabel0" type="Label" parent="SafeArea/RootLayout/StepStrip/StepPill0"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "下锅"
+
+[node name="StepPill1" type="PanelContainer" parent="SafeArea/RootLayout/StepStrip"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StepLabel1" type="Label" parent="SafeArea/RootLayout/StepStrip/StepPill1"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "加蛋"
+
+[node name="StepPill2" type="PanelContainer" parent="SafeArea/RootLayout/StepStrip"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StepLabel2" type="Label" parent="SafeArea/RootLayout/StepStrip/StepPill2"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "翻面"
+
+[node name="StepPill3" type="PanelContainer" parent="SafeArea/RootLayout/StepStrip"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StepLabel3" type="Label" parent="SafeArea/RootLayout/StepStrip/StepPill3"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "煎肉"
+
+[node name="StepPill4" type="PanelContainer" parent="SafeArea/RootLayout/StepStrip"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StepLabel4" type="Label" parent="SafeArea/RootLayout/StepStrip/StepPill4"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "刷酱"
+
+[node name="StepPill5" type="PanelContainer" parent="SafeArea/RootLayout/StepStrip"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StepLabel5" type="Label" parent="SafeArea/RootLayout/StepStrip/StepPill5"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "加菜"
+
+[node name="StepPill6" type="PanelContainer" parent="SafeArea/RootLayout/StepStrip"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StepLabel6" type="Label" parent="SafeArea/RootLayout/StepStrip/StepPill6"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "切块"
+
+[node name="StepPill7" type="PanelContainer" parent="SafeArea/RootLayout/StepStrip"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StepLabel7" type="Label" parent="SafeArea/RootLayout/StepStrip/StepPill7"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "备盒"
+
+[node name="StepPill8" type="PanelContainer" parent="SafeArea/RootLayout/StepStrip"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StepLabel8" type="Label" parent="SafeArea/RootLayout/StepStrip/StepPill8"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "装盒"
+
+[node name="StepPill9" type="PanelContainer" parent="SafeArea/RootLayout/StepStrip"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StepLabel9" type="Label" parent="SafeArea/RootLayout/StepStrip/StepPill9"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "出餐"
+
+[node name="MainRow" type="HBoxContainer" parent="SafeArea/RootLayout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="LeftPanel" type="PanelContainer" parent="SafeArea/RootLayout/MainRow"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LeftBody" type="VBoxContainer" parent="SafeArea/RootLayout/MainRow/LeftPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="LeftTitle" type="Label" parent="SafeArea/RootLayout/MainRow/LeftPanel/LeftBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "食材"
+
+[node name="SourceGrid" type="GridContainer" parent="SafeArea/RootLayout/MainRow/LeftPanel/LeftBody"]
+layout_mode = 2
+size_flags_vertical = 3
+columns = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+
+[node name="PancakeCell" type="PanelContainer" parent="SafeArea/RootLayout/MainRow/LeftPanel/LeftBody/SourceGrid"]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+
+[node name="PancakeBody" type="VBoxContainer" parent="SafeArea/RootLayout/MainRow/LeftPanel/LeftBody/SourceGrid/PancakeCell"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PancakeTitle" type="Label" parent="SafeArea/RootLayout/MainRow/LeftPanel/LeftBody/SourceGrid/PancakeCell/PancakeBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "面饼"
+
+[node name="PancakeMeta" type="Label" parent="SafeArea/RootLayout/MainRow/LeftPanel/LeftBody/SourceGrid/PancakeCell/PancakeBody"]
+layout_mode = 2
+text = "拖拽"
+
+[node name="EggButton" type="Button" parent="SafeArea/RootLayout/MainRow/LeftPanel/LeftBody/SourceGrid"]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+text = "鸡蛋"
+
+[node name="SausageButton" type="Button" parent="SafeArea/RootLayout/MainRow/LeftPanel/LeftBody/SourceGrid"]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+text = "烤肠"
+
+[node name="TenderloinButton" type="Button" parent="SafeArea/RootLayout/MainRow/LeftPanel/LeftBody/SourceGrid"]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+text = "里脊"
+
+[node name="OnionButton" type="Button" parent="SafeArea/RootLayout/MainRow/LeftPanel/LeftBody/SourceGrid"]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+text = "洋葱"
+
+[node name="LettuceButton" type="Button" parent="SafeArea/RootLayout/MainRow/LeftPanel/LeftBody/SourceGrid"]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+text = "生菜"
+
+[node name="CenterPanel" type="PanelContainer" parent="SafeArea/RootLayout/MainRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="CenterBody" type="VBoxContainer" parent="SafeArea/RootLayout/MainRow/CenterPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="StageHeader" type="HBoxContainer" parent="SafeArea/RootLayout/MainRow/CenterPanel/CenterBody"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="StageTitle" type="Label" parent="SafeArea/RootLayout/MainRow/CenterPanel/CenterBody/StageHeader"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "铁板"
+
+[node name="StageTag" type="Label" parent="SafeArea/RootLayout/MainRow/CenterPanel/CenterBody/StageHeader"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.988235, 0.768627, 0.47451, 1)
+text = "流程"
+
+[node name="CookArena" type="HBoxContainer" parent="SafeArea/RootLayout/MainRow/CenterPanel/CenterBody"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="MeatPanel" type="PanelContainer" parent="SafeArea/RootLayout/MainRow/CenterPanel/CenterBody/CookArena"]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MeatBody" type="VBoxContainer" parent="SafeArea/RootLayout/MainRow/CenterPanel/CenterBody/CookArena/MeatPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="MeatTitle" type="Label" parent="SafeArea/RootLayout/MainRow/CenterPanel/CenterBody/CookArena/MeatPanel/MeatBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "煎肉"
+
+[node name="MeatStatus" type="Label" parent="SafeArea/RootLayout/MainRow/CenterPanel/CenterBody/CookArena/MeatPanel/MeatBody"]
+layout_mode = 2
+text = "待煎"
+
+[node name="MeatProgress" type="ProgressBar" parent="SafeArea/RootLayout/MainRow/CenterPanel/CenterBody/CookArena/MeatPanel/MeatBody"]
+layout_mode = 2
+show_percentage = false
+
+[node name="MeatReadyButton" type="Button" parent="SafeArea/RootLayout/MainRow/CenterPanel/CenterBody/CookArena/MeatPanel/MeatBody"]
+layout_mode = 2
+text = "入饼"
+
+[node name="PancakeSpot" type="PanelContainer" parent="SafeArea/RootLayout/MainRow/CenterPanel/CenterBody/CookArena"]
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PancakeSpotBody" type="VBoxContainer" parent="SafeArea/RootLayout/MainRow/CenterPanel/CenterBody/CookArena/PancakeSpot"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="PancakeVisual" type="Label" parent="SafeArea/RootLayout/MainRow/CenterPanel/CenterBody/CookArena/PancakeSpot/PancakeSpotBody"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 54
+text = "空锅"
+
+[node name="PancakeState" type="Label" parent="SafeArea/RootLayout/MainRow/CenterPanel/CenterBody/CookArena/PancakeSpot/PancakeSpotBody"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 20
+text = "拖拽 面饼"
+
+[node name="CutCounter" type="Label" parent="SafeArea/RootLayout/MainRow/CenterPanel/CenterBody/CookArena/PancakeSpot/PancakeSpotBody"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "切块 0 / 5"
+
+[node name="GestureRow" type="HBoxContainer" parent="SafeArea/RootLayout/MainRow/CenterPanel/CenterBody"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Gesture0" type="PanelContainer" parent="SafeArea/RootLayout/MainRow/CenterPanel/CenterBody/GestureRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Gesture0Label" type="Label" parent="SafeArea/RootLayout/MainRow/CenterPanel/CenterBody/GestureRow/Gesture0"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "拖拽"
+
+[node name="Gesture1" type="PanelContainer" parent="SafeArea/RootLayout/MainRow/CenterPanel/CenterBody/GestureRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Gesture1Label" type="Label" parent="SafeArea/RootLayout/MainRow/CenterPanel/CenterBody/GestureRow/Gesture1"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "点击"
+
+[node name="Gesture2" type="PanelContainer" parent="SafeArea/RootLayout/MainRow/CenterPanel/CenterBody/GestureRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Gesture2Label" type="Label" parent="SafeArea/RootLayout/MainRow/CenterPanel/CenterBody/GestureRow/Gesture2"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "滑动"
+
+[node name="Gesture3" type="PanelContainer" parent="SafeArea/RootLayout/MainRow/CenterPanel/CenterBody/GestureRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Gesture3Label" type="Label" parent="SafeArea/RootLayout/MainRow/CenterPanel/CenterBody/GestureRow/Gesture3"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "狂点"
+
+[node name="RightPanel" type="PanelContainer" parent="SafeArea/RootLayout/MainRow"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RightBody" type="VBoxContainer" parent="SafeArea/RootLayout/MainRow/RightPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="OrderPanel" type="PanelContainer" parent="SafeArea/RootLayout/MainRow/RightPanel/RightBody"]
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+
+[node name="OrderBody" type="VBoxContainer" parent="SafeArea/RootLayout/MainRow/RightPanel/RightBody/OrderPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="OrderHeader" type="HBoxContainer" parent="SafeArea/RootLayout/MainRow/RightPanel/RightBody/OrderPanel/OrderBody"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="OrderTitle" type="Label" parent="SafeArea/RootLayout/MainRow/RightPanel/RightBody/OrderPanel/OrderBody/OrderHeader"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "本单"
+
+[node name="OrderJudgeValue" type="Label" parent="SafeArea/RootLayout/MainRow/RightPanel/RightBody/OrderPanel/OrderBody/OrderHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
+text = "制作中"
+
+[node name="OrderKeywords" type="HBoxContainer" parent="SafeArea/RootLayout/MainRow/RightPanel/RightBody/OrderPanel/OrderBody"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="OrderMeatValue" type="Label" parent="SafeArea/RootLayout/MainRow/RightPanel/RightBody/OrderPanel/OrderBody/OrderKeywords"]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 20
+text = "里脊"
+
+[node name="OrderSauceValue" type="Label" parent="SafeArea/RootLayout/MainRow/RightPanel/RightBody/OrderPanel/OrderBody/OrderKeywords"]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 20
+text = "甜醋"
+
+[node name="OrderVegValue" type="Label" parent="SafeArea/RootLayout/MainRow/RightPanel/RightBody/OrderPanel/OrderBody/OrderKeywords"]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 20
+text = "双菜"
+
+[node name="SauceTitle" type="Label" parent="SafeArea/RootLayout/MainRow/RightPanel/RightBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "酱料"
+
+[node name="SauceRow" type="HBoxContainer" parent="SafeArea/RootLayout/MainRow/RightPanel/RightBody"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SweetSauceCell" type="PanelContainer" parent="SafeArea/RootLayout/MainRow/RightPanel/RightBody/SauceRow"]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SweetSauceBody" type="VBoxContainer" parent="SafeArea/RootLayout/MainRow/RightPanel/RightBody/SauceRow/SweetSauceCell"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SweetSauceTitle" type="Label" parent="SafeArea/RootLayout/MainRow/RightPanel/RightBody/SauceRow/SweetSauceCell/SweetSauceBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "甜醋"
+
+[node name="SweetSauceMeta" type="Label" parent="SafeArea/RootLayout/MainRow/RightPanel/RightBody/SauceRow/SweetSauceCell/SweetSauceBody"]
+layout_mode = 2
+text = "拖拽"
+
+[node name="HotSauceCell" type="PanelContainer" parent="SafeArea/RootLayout/MainRow/RightPanel/RightBody/SauceRow"]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HotSauceBody" type="VBoxContainer" parent="SafeArea/RootLayout/MainRow/RightPanel/RightBody/SauceRow/HotSauceCell"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HotSauceTitle" type="Label" parent="SafeArea/RootLayout/MainRow/RightPanel/RightBody/SauceRow/HotSauceCell/HotSauceBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "爆辣"
+
+[node name="HotSauceMeta" type="Label" parent="SafeArea/RootLayout/MainRow/RightPanel/RightBody/SauceRow/HotSauceCell/HotSauceBody"]
+layout_mode = 2
+text = "拖拽"
+
+[node name="BoxButton" type="Button" parent="SafeArea/RootLayout/MainRow/RightPanel/RightBody"]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+text = "纸盒"
+
+[node name="PackagePanel" type="PanelContainer" parent="SafeArea/RootLayout/MainRow/RightPanel/RightBody"]
+custom_minimum_size = Vector2(0, 140)
+layout_mode = 2
+
+[node name="PackageBody" type="VBoxContainer" parent="SafeArea/RootLayout/MainRow/RightPanel/RightBody/PackagePanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PackageTitle" type="Label" parent="SafeArea/RootLayout/MainRow/RightPanel/RightBody/PackagePanel/PackageBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "装盒"
+
+[node name="PackagedBoxSource" type="PanelContainer" parent="SafeArea/RootLayout/MainRow/RightPanel/RightBody/PackagePanel/PackageBody"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+
+[node name="PackagedBoxLabel" type="Label" parent="SafeArea/RootLayout/MainRow/RightPanel/RightBody/PackagePanel/PackageBody/PackagedBoxSource"]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "空盒"
+
+[node name="ServeTarget" type="PanelContainer" parent="SafeArea/RootLayout/MainRow/RightPanel/RightBody"]
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ServeBody" type="VBoxContainer" parent="SafeArea/RootLayout/MainRow/RightPanel/RightBody/ServeTarget"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="ServeTitle" type="Label" parent="SafeArea/RootLayout/MainRow/RightPanel/RightBody/ServeTarget/ServeBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "出餐区"
+
+[node name="ServeState" type="Label" parent="SafeArea/RootLayout/MainRow/RightPanel/RightBody/ServeTarget/ServeBody"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 22
+text = "待出餐"
+
+[node name="BottomBar" type="PanelContainer" parent="SafeArea/RootLayout"]
+layout_mode = 2
+
+[node name="BottomBarLabel" type="Label" parent="SafeArea/RootLayout/BottomBar"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "待命"
+
+[node name="FinishOverlay" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="OverlayShade" type="ColorRect" parent="FinishOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0235294, 0.0196078, 0.0156863, 0.8)
+
+[node name="OverlayMargin" type="MarginContainer" parent="FinishOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 360.0
+offset_top = 220.0
+offset_right = -360.0
+offset_bottom = -220.0
+
+[node name="FinishCard" type="PanelContainer" parent="FinishOverlay/OverlayMargin"]
+layout_mode = 2
+
+[node name="FinishBody" type="VBoxContainer" parent="FinishOverlay/OverlayMargin/FinishCard"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="FinishTitle" type="Label" parent="FinishOverlay/OverlayMargin/FinishCard/FinishBody"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 34
+text = "出餐"
+
+[node name="FinishOrder" type="Label" parent="FinishOverlay/OverlayMargin/FinishCard/FinishBody"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 22
+text = "里脊 / 甜醋 / 双菜"
+
+[node name="FinishJudge" type="Label" parent="FinishOverlay/OverlayMargin/FinishCard/FinishBody"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 26
+text = "完美"
+
+[node name="FinishButton" type="Button" parent="FinishOverlay/OverlayMargin/FinishCard/FinishBody"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+text = "再来一单"
+
+[node name="DragGhost" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 120.0
+offset_bottom = 56.0
+mouse_filter = 2
+
+[node name="DragGhostLabel" type="Label" parent="DragGhost"]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "拖拽"
+
+[node name="MeatTimer" type="Timer" parent="."]
+one_shot = true
