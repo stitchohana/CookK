@@ -1,0 +1,344 @@
+[gd_scene load_steps=4 format=3]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hot_panel"]
+bg_color = Color(0.341176, 0.101961, 0.0666667, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.956863, 0.580392, 0.282353, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cool_panel"]
+bg_color = Color(0.0666667, 0.231373, 0.243137, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.290196, 0.709804, 0.705882, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_soft_card"]
+bg_color = Color(0.117647, 0.101961, 0.0941176, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.423529, 0.329412, 0.254902, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+
+[node name="UpgradePage" type="Control"]
+layout_mode = 2
+
+[node name="UpgradeLayout" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="UpgradeHeader" type="HBoxContainer" parent="UpgradeLayout"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="WalletCard" type="PanelContainer" parent="UpgradeLayout/UpgradeHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_hot_panel")
+
+[node name="WalletCardBody" type="VBoxContainer" parent="UpgradeLayout/UpgradeHeader/WalletCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="WalletTitle" type="Label" parent="UpgradeLayout/UpgradeHeader/WalletCard/WalletCardBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "当前金币"
+
+[node name="WalletValue" type="Label" parent="UpgradeLayout/UpgradeHeader/WalletCard/WalletCardBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 0.898039, 0.572549, 1)
+text = "¥ 8,420"
+
+[node name="AutomationCard" type="PanelContainer" parent="UpgradeLayout/UpgradeHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_cool_panel")
+
+[node name="AutomationCardBody" type="VBoxContainer" parent="UpgradeLayout/UpgradeHeader/AutomationCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AutomationTitle" type="Label" parent="UpgradeLayout/UpgradeHeader/AutomationCard/AutomationCardBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "自动化阶段"
+
+[node name="AutomationValue" type="Label" parent="UpgradeLayout/UpgradeHeader/AutomationCard/AutomationCardBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.67451, 0.988235, 0.972549, 1)
+text = "Lv. 3"
+
+[node name="GoalCard" type="PanelContainer" parent="UpgradeLayout/UpgradeHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_soft_card")
+
+[node name="GoalCardBody" type="VBoxContainer" parent="UpgradeLayout/UpgradeHeader/GoalCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="GoalTitle" type="Label" parent="UpgradeLayout/UpgradeHeader/GoalCard/GoalCardBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "本轮目标"
+
+[node name="GoalText" type="Label" parent="UpgradeLayout/UpgradeHeader/GoalCard/GoalCardBody"]
+layout_mode = 2
+autowrap_mode = 3
+text = "切块 / 包装"
+
+[node name="UpgradeContent" type="HBoxContainer" parent="UpgradeLayout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="UpgradeGrid" type="GridContainer" parent="UpgradeLayout/UpgradeContent"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+columns = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+
+[node name="TreeCutting" type="PanelContainer" parent="UpgradeLayout/UpgradeContent/UpgradeGrid"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hot_panel")
+
+[node name="TreeCuttingBody" type="VBoxContainer" parent="UpgradeLayout/UpgradeContent/UpgradeGrid/TreeCutting"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TreeCuttingTitle" type="Label" parent="UpgradeLayout/UpgradeContent/UpgradeGrid/TreeCutting/TreeCuttingBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "切块解压线"
+
+[node name="TreeCuttingText" type="Label" parent="UpgradeLayout/UpgradeContent/UpgradeGrid/TreeCutting/TreeCuttingBody"]
+layout_mode = 2
+autowrap_mode = 3
+text = "8击 / 4击 / 1击"
+
+[node name="CuttingButtons" type="HBoxContainer" parent="UpgradeLayout/UpgradeContent/UpgradeGrid/TreeCutting/TreeCuttingBody"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CutTier1" type="Button" parent="UpgradeLayout/UpgradeContent/UpgradeGrid/TreeCutting/TreeCuttingBody/CuttingButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "生锈铁铲"
+
+[node name="CutTier2" type="Button" parent="UpgradeLayout/UpgradeContent/UpgradeGrid/TreeCutting/TreeCuttingBody/CuttingButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "白钢铲"
+
+[node name="CutTier3" type="Button" parent="UpgradeLayout/UpgradeContent/UpgradeGrid/TreeCutting/TreeCuttingBody/CuttingButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "黄金大铡刀"
+
+[node name="TreePackaging" type="PanelContainer" parent="UpgradeLayout/UpgradeContent/UpgradeGrid"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_cool_panel")
+
+[node name="TreePackagingBody" type="VBoxContainer" parent="UpgradeLayout/UpgradeContent/UpgradeGrid/TreePackaging"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TreePackagingTitle" type="Label" parent="UpgradeLayout/UpgradeContent/UpgradeGrid/TreePackaging/TreePackagingBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "出餐包装线"
+
+[node name="TreePackagingText" type="Label" parent="UpgradeLayout/UpgradeContent/UpgradeGrid/TreePackaging/TreePackagingBody"]
+layout_mode = 2
+autowrap_mode = 3
+text = "手动 / 折盒机 / 机械臂"
+
+[node name="PackagingButtons" type="HBoxContainer" parent="UpgradeLayout/UpgradeContent/UpgradeGrid/TreePackaging/TreePackagingBody"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PackTier1" type="Button" parent="UpgradeLayout/UpgradeContent/UpgradeGrid/TreePackaging/TreePackagingBody/PackagingButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "纯手动"
+
+[node name="PackTier2" type="Button" parent="UpgradeLayout/UpgradeContent/UpgradeGrid/TreePackaging/TreePackagingBody/PackagingButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "折盒机"
+
+[node name="PackTier3" type="Button" parent="UpgradeLayout/UpgradeContent/UpgradeGrid/TreePackaging/TreePackagingBody/PackagingButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "机械臂"
+
+[node name="TreeSauce" type="PanelContainer" parent="UpgradeLayout/UpgradeContent/UpgradeGrid"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_soft_card")
+
+[node name="TreeSauceBody" type="VBoxContainer" parent="UpgradeLayout/UpgradeContent/UpgradeGrid/TreeSauce"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TreeSauceTitle" type="Label" parent="UpgradeLayout/UpgradeContent/UpgradeGrid/TreeSauce/TreeSauceBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "酱料补给线"
+
+[node name="TreeSauceText" type="Label" parent="UpgradeLayout/UpgradeContent/UpgradeGrid/TreeSauce/TreeSauceBody"]
+layout_mode = 2
+autowrap_mode = 3
+text = "小桶 / 按压 / 无限"
+
+[node name="SauceButtons" type="HBoxContainer" parent="UpgradeLayout/UpgradeContent/UpgradeGrid/TreeSauce/TreeSauceBody"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SauceTier1" type="Button" parent="UpgradeLayout/UpgradeContent/UpgradeGrid/TreeSauce/TreeSauceBody/SauceButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "小铁桶"
+
+[node name="SauceTier2" type="Button" parent="UpgradeLayout/UpgradeContent/UpgradeGrid/TreeSauce/TreeSauceBody/SauceButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "大按压桶"
+
+[node name="SauceTier3" type="Button" parent="UpgradeLayout/UpgradeContent/UpgradeGrid/TreeSauce/TreeSauceBody/SauceButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "无限输液管"
+
+[node name="TreeHeat" type="PanelContainer" parent="UpgradeLayout/UpgradeContent/UpgradeGrid"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_soft_card")
+
+[node name="TreeHeatBody" type="VBoxContainer" parent="UpgradeLayout/UpgradeContent/UpgradeGrid/TreeHeat"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TreeHeatTitle" type="Label" parent="UpgradeLayout/UpgradeContent/UpgradeGrid/TreeHeat/TreeHeatBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "煎肉火候线"
+
+[node name="TreeHeatText" type="Label" parent="UpgradeLayout/UpgradeContent/UpgradeGrid/TreeHeat/TreeHeatBody"]
+layout_mode = 2
+autowrap_mode = 3
+text = "扩容 / 不沾 / 保温"
+
+[node name="HeatButtons" type="HBoxContainer" parent="UpgradeLayout/UpgradeContent/UpgradeGrid/TreeHeat/TreeHeatBody"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeatTier1" type="Button" parent="UpgradeLayout/UpgradeContent/UpgradeGrid/TreeHeat/TreeHeatBody/HeatButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "铁板扩容"
+
+[node name="HeatTier2" type="Button" parent="UpgradeLayout/UpgradeContent/UpgradeGrid/TreeHeat/TreeHeatBody/HeatButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "不沾涂层"
+
+[node name="HeatTier3" type="Button" parent="UpgradeLayout/UpgradeContent/UpgradeGrid/TreeHeat/TreeHeatBody/HeatButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "自动保温"
+
+[node name="ShopSidePanel" type="VBoxContainer" parent="UpgradeLayout/UpgradeContent"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ProgressCard" type="PanelContainer" parent="UpgradeLayout/UpgradeContent/ShopSidePanel"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_cool_panel")
+
+[node name="ProgressCardBody" type="VBoxContainer" parent="UpgradeLayout/UpgradeContent/ShopSidePanel/ProgressCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ProgressCardTitle" type="Label" parent="UpgradeLayout/UpgradeContent/ShopSidePanel/ProgressCard/ProgressCardBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "自动化推进"
+
+[node name="ProgressCardText" type="Label" parent="UpgradeLayout/UpgradeContent/ShopSidePanel/ProgressCard/ProgressCardBody"]
+layout_mode = 2
+autowrap_mode = 3
+text = "切块 / 包装 / 优先"
+
+[node name="ProgressCardBar" type="ProgressBar" parent="UpgradeLayout/UpgradeContent/ShopSidePanel/ProgressCard/ProgressCardBody"]
+layout_mode = 2
+show_percentage = false
+max_value = 100.0
+value = 46.0
+
+[node name="MilestoneCard" type="PanelContainer" parent="UpgradeLayout/UpgradeContent/ShopSidePanel"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_hot_panel")
+
+[node name="MilestoneCardBody" type="VBoxContainer" parent="UpgradeLayout/UpgradeContent/ShopSidePanel/MilestoneCard"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="MilestoneCardTitle" type="Label" parent="UpgradeLayout/UpgradeContent/ShopSidePanel/MilestoneCard/MilestoneCardBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "里程碑"
+
+[node name="Milestone1" type="Label" parent="UpgradeLayout/UpgradeContent/ShopSidePanel/MilestoneCard/MilestoneCardBody"]
+layout_mode = 2
+autowrap_mode = 3
+text = "P1 / 连招"
+
+[node name="Milestone2" type="Label" parent="UpgradeLayout/UpgradeContent/ShopSidePanel/MilestoneCard/MilestoneCardBody"]
+layout_mode = 2
+autowrap_mode = 3
+text = "P2 / 高压"
+
+[node name="Milestone3" type="Label" parent="UpgradeLayout/UpgradeContent/ShopSidePanel/MilestoneCard/MilestoneCardBody"]
+layout_mode = 2
+autowrap_mode = 3
+text = "P3 / 商店 / 商业化"

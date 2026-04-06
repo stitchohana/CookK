@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://bfdesotsk52wo"]
+
+[ext_resource type="Theme" path="res://theme/cookm_ui_theme.tres" id="1_theme"]
+[ext_resource type="PackedScene" path="res://scenes/ui/modules/gameplay_page.tscn" id="2_gameplay"]
+[ext_resource type="PackedScene" path="res://scenes/ui/modules/upgrade_page.tscn" id="3_upgrade"]
+[ext_resource type="PackedScene" path="res://scenes/ui/modules/events_page.tscn" id="4_events"]
+
+[node name="CookMUIPrototype" type="Control" unique_id=2036729891]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1612121840]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0588235, 0.0470588, 0.0431373, 1)
+
+[node name="TopGlow" type="ColorRect" parent="." unique_id=1372011202]
+layout_mode = 1
+offset_right = 1600.0
+offset_bottom = 180.0
+color = Color(0.32549, 0.129412, 0.0627451, 0.35)
+
+[node name="BottomGlow" type="ColorRect" parent="." unique_id=1133857157]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -220.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.0745098, 0.254902, 0.231373, 0.24)
+
+[node name="SafeArea" type="MarginContainer" parent="." unique_id=34951307]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RootLayout" type="VBoxContainer" parent="SafeArea" unique_id=1333842906]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="HeaderBar" type="HBoxContainer" parent="SafeArea/RootLayout" unique_id=1201400316]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleBlock" type="VBoxContainer" parent="SafeArea/RootLayout/HeaderBar" unique_id=1244250713]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="SafeArea/RootLayout/HeaderBar/TitleBlock" unique_id=542845019]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.952941, 0.858824, 1)
+theme_override_font_sizes/font_size = 34
+text = "烤冷面传奇 UI 原型"
+
+[node name="Subtitle" type="Label" parent="SafeArea/RootLayout/HeaderBar/TitleBlock" unique_id=263567993]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.988235, 0.768627, 0.47451, 1)
+theme_override_font_sizes/font_size = 16
+text = "模块化 / 控件 UI"
+
+[node name="HeaderStats" type="HBoxContainer" parent="SafeArea/RootLayout/HeaderBar" unique_id=1699206782]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="StatDay" type="PanelContainer" parent="SafeArea/RootLayout/HeaderBar/HeaderStats" unique_id=1738249837]
+layout_mode = 2
+
+[node name="StatDayLabel" type="Label" parent="SafeArea/RootLayout/HeaderBar/HeaderStats/StatDay" unique_id=20180937]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "第 12 夜"
+
+[node name="StatDifficulty" type="PanelContainer" parent="SafeArea/RootLayout/HeaderBar/HeaderStats" unique_id=848932660]
+layout_mode = 2
+
+[node name="StatDifficultyLabel" type="Label" parent="SafeArea/RootLayout/HeaderBar/HeaderStats/StatDifficulty" unique_id=527792365]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "高压档"
+
+[node name="StatTarget" type="PanelContainer" parent="SafeArea/RootLayout/HeaderBar/HeaderStats" unique_id=1426978896]
+layout_mode = 2
+
+[node name="StatTargetLabel" type="Label" parent="SafeArea/RootLayout/HeaderBar/HeaderStats/StatTarget" unique_id=1200883243]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "铁板 / 补给"
+
+[node name="ScreenTabs" type="TabContainer" parent="SafeArea/RootLayout" unique_id=2060206611]
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="Gameplay" parent="SafeArea/RootLayout/ScreenTabs" unique_id=91098629 instance=ExtResource("2_gameplay")]
+metadata/_tab_index = 0
+
+[node name="UpgradeShop" parent="SafeArea/RootLayout/ScreenTabs" unique_id=590976535 instance=ExtResource("3_upgrade")]
+visible = false
+metadata/_tab_index = 1
+
+[node name="EventsAndResult" parent="SafeArea/RootLayout/ScreenTabs" unique_id=248829116 instance=ExtResource("4_events")]
+visible = false
+metadata/_tab_index = 2

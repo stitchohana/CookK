@@ -1,0 +1,228 @@
+[gd_scene load_steps=4 format=3]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hot_panel"]
+bg_color = Color(0.341176, 0.101961, 0.0666667, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.956863, 0.580392, 0.282353, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_soft_card"]
+bg_color = Color(0.117647, 0.101961, 0.0941176, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.423529, 0.329412, 0.254902, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cool_panel"]
+bg_color = Color(0.0666667, 0.231373, 0.243137, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.290196, 0.709804, 0.705882, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+
+[node name="IngredientStrip" type="HBoxContainer"]
+custom_minimum_size = Vector2(0, 136)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SausageCell" type="PanelContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_hot_panel")
+
+[node name="SausageBody" type="VBoxContainer" parent="SausageCell"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SausageTitle" type="Label" parent="SausageCell/SausageBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "烤肠"
+
+[node name="SausageDesc" type="Label" parent="SausageCell/SausageBody"]
+layout_mode = 2
+autowrap_mode = 3
+text = "飞肉"
+
+[node name="SausageBar" type="ProgressBar" parent="SausageCell/SausageBody"]
+layout_mode = 2
+show_percentage = false
+max_value = 100.0
+value = 72.0
+
+[node name="SausageSource" type="Label" parent="SausageCell/SausageBody"]
+layout_mode = 2
+text = "冰箱"
+
+[node name="TenderloinCell" type="PanelContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_hot_panel")
+
+[node name="TenderloinBody" type="VBoxContainer" parent="TenderloinCell"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TenderloinTitle" type="Label" parent="TenderloinCell/TenderloinBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "里脊"
+
+[node name="TenderloinDesc" type="Label" parent="TenderloinCell/TenderloinBody"]
+layout_mode = 2
+autowrap_mode = 3
+text = "飞肉"
+
+[node name="TenderloinBar" type="ProgressBar" parent="TenderloinCell/TenderloinBody"]
+layout_mode = 2
+show_percentage = false
+max_value = 100.0
+value = 65.0
+
+[node name="TenderloinSource" type="Label" parent="TenderloinCell/TenderloinBody"]
+layout_mode = 2
+text = "冰箱"
+
+[node name="PancakeCell" type="PanelContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_soft_card")
+
+[node name="PancakeBody" type="VBoxContainer" parent="PancakeCell"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PancakeTitle" type="Label" parent="PancakeCell/PancakeBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "面饼"
+
+[node name="PancakeDesc" type="Label" parent="PancakeCell/PancakeBody"]
+layout_mode = 2
+autowrap_mode = 3
+text = "下锅"
+
+[node name="PancakeBar" type="ProgressBar" parent="PancakeCell/PancakeBody"]
+layout_mode = 2
+show_percentage = false
+max_value = 100.0
+value = 81.0
+
+[node name="PancakeSource" type="Label" parent="PancakeCell/PancakeBody"]
+layout_mode = 2
+text = "冰箱"
+
+[node name="EggCell" type="PanelContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_soft_card")
+
+[node name="EggBody" type="VBoxContainer" parent="EggCell"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="EggTitle" type="Label" parent="EggCell/EggBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "鸡蛋"
+
+[node name="EggDesc" type="Label" parent="EggCell/EggBody"]
+layout_mode = 2
+autowrap_mode = 3
+text = "补蛋 / 双黄"
+
+[node name="EggBar" type="ProgressBar" parent="EggCell/EggBody"]
+layout_mode = 2
+show_percentage = false
+max_value = 100.0
+value = 88.0
+
+[node name="EggSource" type="Label" parent="EggCell/EggBody"]
+layout_mode = 2
+text = "冰箱"
+
+[node name="OnionCell" type="PanelContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_cool_panel")
+
+[node name="OnionBody" type="VBoxContainer" parent="OnionCell"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="OnionTitle" type="Label" parent="OnionCell/OnionBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "洋葱"
+
+[node name="OnionDesc" type="Label" parent="OnionCell/OnionBody"]
+layout_mode = 2
+autowrap_mode = 3
+text = "飞菜"
+
+[node name="OnionBar" type="ProgressBar" parent="OnionCell/OnionBody"]
+layout_mode = 2
+show_percentage = false
+max_value = 100.0
+value = 41.0
+
+[node name="OnionSource" type="Label" parent="OnionCell/OnionBody"]
+layout_mode = 2
+text = "菜板"
+
+[node name="LettuceCell" type="PanelContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_cool_panel")
+
+[node name="LettuceBody" type="VBoxContainer" parent="LettuceCell"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LettuceTitle" type="Label" parent="LettuceCell/LettuceBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "生菜"
+
+[node name="LettuceDesc" type="Label" parent="LettuceCell/LettuceBody"]
+layout_mode = 2
+autowrap_mode = 3
+text = "飞菜"
+
+[node name="LettuceBar" type="ProgressBar" parent="LettuceCell/LettuceBody"]
+layout_mode = 2
+show_percentage = false
+max_value = 100.0
+value = 59.0
+
+[node name="LettuceSource" type="Label" parent="LettuceCell/LettuceBody"]
+layout_mode = 2
+text = "菜板"

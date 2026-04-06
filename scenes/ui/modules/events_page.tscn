@@ -1,0 +1,234 @@
+[gd_scene load_steps=5 format=3]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_danger_strip"]
+bg_color = Color(0.439216, 0.0588235, 0.0901961, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.423529, 0.423529, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hot_panel"]
+bg_color = Color(0.341176, 0.101961, 0.0666667, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.956863, 0.580392, 0.282353, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_soft_card"]
+bg_color = Color(0.117647, 0.101961, 0.0941176, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.423529, 0.329412, 0.254902, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cool_panel"]
+bg_color = Color(0.0666667, 0.231373, 0.243137, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.290196, 0.709804, 0.705882, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+
+[node name="EventsPage" type="Control"]
+layout_mode = 2
+
+[node name="EventsLayout" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="EventBannerRow" type="HBoxContainer" parent="EventsLayout"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ThiefEvent" type="PanelContainer" parent="EventsLayout/EventBannerRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_danger_strip")
+
+[node name="ThiefEventBody" type="VBoxContainer" parent="EventsLayout/EventBannerRow/ThiefEvent"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ThiefEventTitle" type="Label" parent="EventsLayout/EventBannerRow/ThiefEvent/ThiefEventBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "事件 / 小偷"
+
+[node name="ThiefEventText" type="Label" parent="EventsLayout/EventBannerRow/ThiefEvent/ThiefEventBody"]
+layout_mode = 2
+autowrap_mode = 3
+text = "偷金币 / 点退"
+
+[node name="ChengguanEvent" type="PanelContainer" parent="EventsLayout/EventBannerRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_hot_panel")
+
+[node name="ChengguanEventBody" type="VBoxContainer" parent="EventsLayout/EventBannerRow/ChengguanEvent"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ChengguanEventTitle" type="Label" parent="EventsLayout/EventBannerRow/ChengguanEvent/ChengguanEventBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "事件 / 城管"
+
+[node name="ChengguanEventText" type="Label" parent="EventsLayout/EventBannerRow/ChengguanEvent/ChengguanEventBody"]
+layout_mode = 2
+autowrap_mode = 3
+text = "双指 / 3秒"
+
+[node name="EventCenterRow" type="HBoxContainer" parent="EventsLayout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="EventPreview" type="PanelContainer" parent="EventsLayout/EventCenterRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_soft_card")
+
+[node name="EventPreviewBody" type="VBoxContainer" parent="EventsLayout/EventCenterRow/EventPreview"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="EventPreviewTitle" type="Label" parent="EventsLayout/EventCenterRow/EventPreview/EventPreviewBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "事件预览"
+
+[node name="EventPreviewText" type="Label" parent="EventsLayout/EventCenterRow/EventPreview/EventPreviewBody"]
+layout_mode = 2
+autowrap_mode = 3
+text = "大字 / 警报 / 手势"
+
+[node name="EventPreviewPrompt" type="Label" parent="EventsLayout/EventCenterRow/EventPreview/EventPreviewBody"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.839216, 0.556863, 1)
+text = "双指 / 长按"
+
+[node name="EventPreviewBar" type="ProgressBar" parent="EventsLayout/EventCenterRow/EventPreview/EventPreviewBody"]
+layout_mode = 2
+show_percentage = false
+max_value = 100.0
+value = 36.0
+
+[node name="SettlementPanel" type="PanelContainer" parent="EventsLayout/EventCenterRow"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_cool_panel")
+
+[node name="SettlementBody" type="VBoxContainer" parent="EventsLayout/EventCenterRow/SettlementPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="SettlementTitle" type="Label" parent="EventsLayout/EventCenterRow/SettlementPanel/SettlementBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "夜市结算"
+
+[node name="SettlementIncome" type="Label" parent="EventsLayout/EventCenterRow/SettlementPanel/SettlementBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.686275, 0.980392, 0.960784, 1)
+text = "营业额 / ¥ 4,860"
+
+[node name="SettlementCombo" type="Label" parent="EventsLayout/EventCenterRow/SettlementPanel/SettlementBody"]
+layout_mode = 2
+text = "连招 / x24"
+
+[node name="SettlementWaste" type="Label" parent="EventsLayout/EventCenterRow/SettlementPanel/SettlementBody"]
+layout_mode = 2
+text = "烧糊 / 2份"
+
+[node name="SettlementPraise" type="Label" parent="EventsLayout/EventCenterRow/SettlementPanel/SettlementBody"]
+layout_mode = 2
+autowrap_mode = 3
+text = "太香 / 酱少"
+
+[node name="FinalCard" type="PanelContainer" parent="EventsLayout"]
+custom_minimum_size = Vector2(0, 190)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hot_panel")
+
+[node name="FinalCardBody" type="HBoxContainer" parent="EventsLayout/FinalCard"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="FinalScoreBlock" type="VBoxContainer" parent="EventsLayout/FinalCard/FinalCardBody"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="FinalScoreTitle" type="Label" parent="EventsLayout/FinalCard/FinalCardBody/FinalScoreBlock"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "本局评价"
+
+[node name="FinalScoreValue" type="Label" parent="EventsLayout/FinalCard/FinalCardBody/FinalScoreBlock"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 44
+theme_override_colors/font_color = Color(1, 0.901961, 0.576471, 1)
+text = "S 级"
+
+[node name="FinalScoreText" type="Label" parent="EventsLayout/FinalCard/FinalCardBody/FinalScoreBlock"]
+layout_mode = 2
+autowrap_mode = 3
+text = "结算 / 升级"
+
+[node name="FinalActionButtons" type="VBoxContainer" parent="EventsLayout/FinalCard/FinalCardBody"]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ContinueButton" type="Button" parent="EventsLayout/FinalCard/FinalCardBody/FinalActionButtons"]
+layout_mode = 2
+text = "继续"
+
+[node name="UpgradeButton" type="Button" parent="EventsLayout/FinalCard/FinalCardBody/FinalActionButtons"]
+layout_mode = 2
+text = "升级店"

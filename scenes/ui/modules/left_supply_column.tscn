@@ -1,0 +1,186 @@
+[gd_scene format=3 uid="uid://def0nfw50y3mv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_soft_card"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.117647, 0.101961, 0.0941176, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.423529, 0.329412, 0.254902, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_danger_strip"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(0.439216, 0.0588235, 0.0901961, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.423529, 0.423529, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cool_panel"]
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+bg_color = Color(0.0666667, 0.231373, 0.243137, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.290196, 0.709804, 0.705882, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[node name="LeftSupplyColumn" type="VBoxContainer" unique_id=719636031]
+custom_minimum_size = Vector2(210, 0)
+theme_override_constants/separation = 14
+
+[node name="DrinkMachineSection" type="VBoxContainer" parent="." unique_id=357335374]
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="DrinkMachineTitle" type="Label" parent="DrinkMachineSection" unique_id=929914803]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "自动饮料机"
+
+[node name="DrinkMachineText" type="Label" parent="DrinkMachineSection" unique_id=1207148894]
+layout_mode = 2
+text = "大窑 / 酸梅汤"
+autowrap_mode = 3
+
+[node name="DrinkMachineCells" type="HBoxContainer" parent="DrinkMachineSection"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="DrinkCellDayao" type="PanelContainer" parent="DrinkMachineSection/DrinkMachineCells"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_soft_card")
+
+[node name="DrinkCellDayaoBody" type="VBoxContainer" parent="DrinkMachineSection/DrinkMachineCells/DrinkCellDayao"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DrinkCellDayaoTitle" type="Label" parent="DrinkMachineSection/DrinkMachineCells/DrinkCellDayao/DrinkCellDayaoBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "大窑"
+
+[node name="DrinkCellDayaoText" type="Label" parent="DrinkMachineSection/DrinkMachineCells/DrinkCellDayao/DrinkCellDayaoBody"]
+layout_mode = 2
+autowrap_mode = 3
+text = "接杯 / 取杯"
+
+[node name="DrinkCellDayaoBar" type="ProgressBar" parent="DrinkMachineSection/DrinkMachineCells/DrinkCellDayao/DrinkCellDayaoBody"]
+layout_mode = 2
+show_percentage = false
+value = 54.0
+
+[node name="DrinkCellSuanmei" type="PanelContainer" parent="DrinkMachineSection/DrinkMachineCells"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_soft_card")
+
+[node name="DrinkCellSuanmeiBody" type="VBoxContainer" parent="DrinkMachineSection/DrinkMachineCells/DrinkCellSuanmei"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DrinkCellSuanmeiTitle" type="Label" parent="DrinkMachineSection/DrinkMachineCells/DrinkCellSuanmei/DrinkCellSuanmeiBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "酸梅汤"
+
+[node name="DrinkCellSuanmeiText" type="Label" parent="DrinkMachineSection/DrinkMachineCells/DrinkCellSuanmei/DrinkCellSuanmeiBody"]
+layout_mode = 2
+autowrap_mode = 3
+text = "接杯 / 取杯"
+
+[node name="DrinkCellSuanmeiBar" type="ProgressBar" parent="DrinkMachineSection/DrinkMachineCells/DrinkCellSuanmei/DrinkCellSuanmeiBody"]
+layout_mode = 2
+show_percentage = false
+value = 32.0
+
+[node name="LeftDuty" type="PanelContainer" parent="." unique_id=1177109278]
+custom_minimum_size = Vector2(0, 140)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_danger_strip")
+
+[node name="LeftDutyBody" type="VBoxContainer" parent="LeftDuty" unique_id=1185968643]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LeftDutyTitle" type="Label" parent="LeftDuty/LeftDutyBody" unique_id=919163550]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "左侧职责"
+
+[node name="LeftDutyText" type="Label" parent="LeftDuty/LeftDutyBody" unique_id=1778445718]
+layout_mode = 2
+text = "补货 / 接杯"
+autowrap_mode = 3
+
+[node name="FridgePanel" type="PanelContainer" parent="." unique_id=1000311745]
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_cool_panel")
+
+[node name="FridgeBody" type="VBoxContainer" parent="FridgePanel" unique_id=1396492026]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="FridgeTitle" type="Label" parent="FridgePanel/FridgeBody" unique_id=980020533]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "冰箱补给站"
+
+[node name="FridgeText" type="Label" parent="FridgePanel/FridgeBody" unique_id=1934900089]
+layout_mode = 2
+text = "烤肠 / 里脊 / 面饼 / 鸡蛋"
+autowrap_mode = 3
+
+[node name="FridgeStock" type="GridContainer" parent="FridgePanel/FridgeBody" unique_id=127726382]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="FridgeItem1" type="Label" parent="FridgePanel/FridgeBody/FridgeStock" unique_id=989410824]
+layout_mode = 2
+text = "烤肠 x12"
+
+[node name="FridgeItem2" type="Label" parent="FridgePanel/FridgeBody/FridgeStock" unique_id=1060931796]
+layout_mode = 2
+text = "里脊 x8"
+
+[node name="FridgeItem3" type="Label" parent="FridgePanel/FridgeBody/FridgeStock" unique_id=2064650380]
+layout_mode = 2
+text = "面饼 x10"
+
+[node name="FridgeItem4" type="Label" parent="FridgePanel/FridgeBody/FridgeStock" unique_id=45403401]
+layout_mode = 2
+text = "鸡蛋 x14"
+
+[node name="FridgeButton" type="Button" parent="FridgePanel/FridgeBody" unique_id=574260283]
+layout_mode = 2
+text = "补货"

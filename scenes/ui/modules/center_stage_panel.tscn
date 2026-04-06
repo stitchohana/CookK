@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://cjxnc8v3kqf6r"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_steel_panel"]
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+bg_color = Color(0.203922, 0.211765, 0.239216, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.545098, 0.596078, 0.662745, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hot_panel"]
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+bg_color = Color(0.341176, 0.101961, 0.0666667, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.956863, 0.580392, 0.282353, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_soft_card"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.117647, 0.101961, 0.0941176, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.423529, 0.329412, 0.254902, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[node name="CenterStagePanel" type="PanelContainer" unique_id=1037114868]
+offset_right = 696.0
+offset_bottom = 333.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_steel_panel")
+
+[node name="IronStageBody" type="VBoxContainer" parent="." unique_id=187918778]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="IronStageTitle" type="Label" parent="IronStageBody" unique_id=640834981]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "中央大铁板"
+
+[node name="IronZones" type="HBoxContainer" parent="IronStageBody" unique_id=1757834843]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="MeatZoneHot" type="PanelContainer" parent="IronStageBody/IronZones" unique_id=2078026724]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_hot_panel")
+
+[node name="MeatZoneHotBody" type="VBoxContainer" parent="IronStageBody/IronZones/MeatZoneHot" unique_id=1406909430]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MeatZoneHotTitle" type="Label" parent="IronStageBody/IronZones/MeatZoneHot/MeatZoneHotBody" unique_id=1574332386]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "左侧煎肉副区"
+
+[node name="MeatZoneHotDesc" type="Label" parent="IronStageBody/IronZones/MeatZoneHot/MeatZoneHotBody" unique_id=243127829]
+layout_mode = 2
+text = "飞肉 / 回饼"
+autowrap_mode = 3
+
+[node name="MeatStatusA" type="Label" parent="IronStageBody/IronZones/MeatZoneHot/MeatZoneHotBody" unique_id=48008087]
+layout_mode = 2
+text = "烤肠 / 熟"
+
+[node name="MeatStatusBarA" type="ProgressBar" parent="IronStageBody/IronZones/MeatZoneHot/MeatZoneHotBody" unique_id=283703162]
+layout_mode = 2
+value = 83.0
+show_percentage = false
+
+[node name="MeatStatusB" type="Label" parent="IronStageBody/IronZones/MeatZoneHot/MeatZoneHotBody" unique_id=269106802]
+layout_mode = 2
+text = "里脊 / 温"
+
+[node name="MeatStatusBarB" type="ProgressBar" parent="IronStageBody/IronZones/MeatZoneHot/MeatZoneHotBody" unique_id=17684349]
+layout_mode = 2
+value = 56.0
+show_percentage = false
+
+[node name="PancakeZone" type="PanelContainer" parent="IronStageBody/IronZones" unique_id=1023209701]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_soft_card")
+
+[node name="PancakeZoneBody" type="VBoxContainer" parent="IronStageBody/IronZones/PancakeZone" unique_id=843631174]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PancakeZoneTitle" type="Label" parent="IronStageBody/IronZones/PancakeZone/PancakeZoneBody" unique_id=2105429050]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "右侧面饼主区"
+
+[node name="PancakeZoneDesc" type="Label" parent="IronStageBody/IronZones/PancakeZone/PancakeZoneBody" unique_id=1879927213]
+layout_mode = 2
+text = "下锅 / 加蛋 / 翻面 / 刷酱 / 加菜 / 切块 / 装盒"
+autowrap_mode = 3
+
+[node name="PancakeState" type="Label" parent="IronStageBody/IronZones/PancakeZone/PancakeZoneBody" unique_id=1285385538]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.988235, 0.8, 0.509804, 1)
+text = "翻面 / 待刷酱"
+
+[node name="PancakeStageBar" type="ProgressBar" parent="IronStageBody/IronZones/PancakeZone/PancakeZoneBody" unique_id=1525532765]
+layout_mode = 2
+value = 66.0
+show_percentage = false

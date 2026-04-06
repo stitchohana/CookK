@@ -1,0 +1,176 @@
+[gd_scene load_steps=4 format=3]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hot_panel"]
+bg_color = Color(0.341176, 0.101961, 0.0666667, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.956863, 0.580392, 0.282353, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cool_panel"]
+bg_color = Color(0.0666667, 0.231373, 0.243137, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.290196, 0.709804, 0.705882, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_soft_card"]
+bg_color = Color(0.117647, 0.101961, 0.0941176, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.423529, 0.329412, 0.254902, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+
+[node name="RightSupplyColumn" type="VBoxContainer"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="SauceBucketsTitle" type="Label" parent="."]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "红黑双色酱料桶"
+
+[node name="SauceCells" type="HBoxContainer" parent="."]
+custom_minimum_size = Vector2(0, 170)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SauceCellSweet" type="PanelContainer" parent="SauceCells"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_hot_panel")
+
+[node name="SauceCellSweetBody" type="VBoxContainer" parent="SauceCells/SauceCellSweet"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SauceCellSweetTitle" type="Label" parent="SauceCells/SauceCellSweet/SauceCellSweetBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "甜醋桶"
+
+[node name="SauceCellSweetText" type="Label" parent="SauceCells/SauceCellSweet/SauceCellSweetBody"]
+layout_mode = 2
+autowrap_mode = 3
+text = "酸甜 / 见底"
+
+[node name="SauceCellSweetBar" type="ProgressBar" parent="SauceCells/SauceCellSweet/SauceCellSweetBody"]
+layout_mode = 2
+show_percentage = false
+max_value = 100.0
+value = 58.0
+
+[node name="SauceCellHot" type="PanelContainer" parent="SauceCells"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_hot_panel")
+
+[node name="SauceCellHotBody" type="VBoxContainer" parent="SauceCells/SauceCellHot"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SauceCellHotTitle" type="Label" parent="SauceCells/SauceCellHot/SauceCellHotBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "爆辣桶"
+
+[node name="SauceCellHotText" type="Label" parent="SauceCells/SauceCellHot/SauceCellHotBody"]
+layout_mode = 2
+autowrap_mode = 3
+text = "爆辣 / 告急"
+
+[node name="SauceCellHotBar" type="ProgressBar" parent="SauceCells/SauceCellHot/SauceCellHotBody"]
+layout_mode = 2
+show_percentage = false
+max_value = 100.0
+value = 31.0
+
+[node name="SauceHint" type="Label" parent="."]
+layout_mode = 2
+text = "酱料袋 / 3 次"
+
+[node name="PaperBoxes" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(0, 130)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_cool_panel")
+
+[node name="PaperBoxesBody" type="VBoxContainer" parent="PaperBoxes"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PaperBoxesTitle" type="Label" parent="PaperBoxes/PaperBoxesBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "纸盒堆"
+
+[node name="PaperBoxesDesc" type="Label" parent="PaperBoxes/PaperBoxesBody"]
+layout_mode = 2
+autowrap_mode = 3
+text = "弹盒 / 装盒"
+
+[node name="ChoppingBoard" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(0, 190)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_soft_card")
+
+[node name="ChoppingBoardBody" type="VBoxContainer" parent="ChoppingBoard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ChoppingBoardTitle" type="Label" parent="ChoppingBoard/ChoppingBoardBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "右侧菜板"
+
+[node name="ChoppingBoardText" type="Label" parent="ChoppingBoard/ChoppingBoardBody"]
+layout_mode = 2
+autowrap_mode = 3
+text = "洋葱 / 生菜"
+
+[node name="VegStock" type="GridContainer" parent="ChoppingBoard/ChoppingBoardBody"]
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 6
+
+[node name="OnionStock" type="Label" parent="ChoppingBoard/ChoppingBoardBody/VegStock"]
+layout_mode = 2
+text = "洋葱 x9"
+
+[node name="LettuceStock" type="Label" parent="ChoppingBoard/ChoppingBoardBody/VegStock"]
+layout_mode = 2
+text = "生菜 x7"
+
+[node name="ChoppingBoardButton" type="Button" parent="ChoppingBoard/ChoppingBoardBody"]
+layout_mode = 2
+text = "补菜"

@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://bv82ng185c8mj"]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/modules/top_pressure_row.tscn" id="1_top"]
+[ext_resource type="PackedScene" uid="uid://def0nfw50y3mv" path="res://scenes/ui/modules/left_supply_column.tscn" id="2_left"]
+[ext_resource type="PackedScene" uid="uid://cjxnc8v3kqf6r" path="res://scenes/ui/modules/center_stage_panel.tscn" id="3_center"]
+[ext_resource type="PackedScene" path="res://scenes/ui/modules/right_supply_column.tscn" id="4_right"]
+[ext_resource type="PackedScene" path="res://scenes/ui/modules/ingredient_strip.tscn" id="5_strip"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_danger_strip"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(0.439216, 0.0588235, 0.0901961, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.423529, 0.423529, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[node name="GameplayPage" type="Control" unique_id=479647042]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameplayLayout" type="VBoxContainer" parent="." unique_id=80655742]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="TopPressureRow" parent="GameplayLayout" unique_id=489873404 instance=ExtResource("1_top")]
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.7
+
+[node name="MiddleStageRow" type="HBoxContainer" parent="GameplayLayout" unique_id=1623820125]
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.0
+theme_override_constants/separation = 16
+
+[node name="LeftSupplyColumn" parent="GameplayLayout/MiddleStageRow" unique_id=55178022 instance=ExtResource("2_left")]
+custom_minimum_size = Vector2(210, 0)
+layout_mode = 2
+
+[node name="CenterStagePanel" parent="GameplayLayout/MiddleStageRow" unique_id=1232229715 instance=ExtResource("3_center")]
+layout_mode = 2
+
+[node name="RightSupplyColumn" parent="GameplayLayout/MiddleStageRow" unique_id=81082238 instance=ExtResource("4_right")]
+custom_minimum_size = Vector2(240, 0)
+
+[node name="IngredientStrip" parent="GameplayLayout" unique_id=1514679512 instance=ExtResource("5_strip")]
+size_flags_vertical = 1
+
+[node name="PressureStrip" type="PanelContainer" parent="GameplayLayout" unique_id=978083154]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_danger_strip")
+
+[node name="PressureStripText" type="Label" parent="GameplayLayout/PressureStrip" unique_id=423056299]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "爆辣告急 | 满杯 | 洋葱不足"

@@ -1,0 +1,206 @@
+[gd_scene load_steps=4 format=3]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hot_panel"]
+bg_color = Color(0.341176, 0.101961, 0.0666667, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.956863, 0.580392, 0.282353, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cool_panel"]
+bg_color = Color(0.0666667, 0.231373, 0.243137, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.290196, 0.709804, 0.705882, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_soft_card"]
+bg_color = Color(0.117647, 0.101961, 0.0941176, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.423529, 0.329412, 0.254902, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+
+[node name="TopPressureRow" type="HBoxContainer"]
+custom_minimum_size = Vector2(0, 360)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="CashDesk" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(200, 320)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_hot_panel")
+
+[node name="CashDeskBody" type="VBoxContainer" parent="CashDesk"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CashDeskTitle" type="Label" parent="CashDesk/CashDeskBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "收银台"
+
+[node name="CashDeskValue" type="Label" parent="CashDesk/CashDeskBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 0.894118, 0.556863, 1)
+text = "¥ 1,286"
+
+[node name="CashDeskHint" type="Label" parent="CashDesk/CashDeskBody"]
+layout_mode = 2
+autowrap_mode = 3
+text = "收钱 / 防偷"
+
+[node name="Customers" type="HBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.5
+theme_override_constants/separation = 12
+
+[node name="CustomerA" type="PanelContainer" parent="Customers"]
+custom_minimum_size = Vector2(0, 320)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_soft_card")
+
+[node name="CustomerABody" type="VBoxContainer" parent="Customers/CustomerA"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="CustomerAName" type="Label" parent="Customers/CustomerA/CustomerABody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "01 · 嗜辣"
+
+[node name="CustomerAOrder" type="Label" parent="Customers/CustomerA/CustomerABody"]
+layout_mode = 2
+size_flags_vertical = 3
+autowrap_mode = 3
+text = "爆辣酱 x2、鸡蛋、香菜、酸梅汤"
+
+[node name="CustomerAPatience" type="ProgressBar" parent="Customers/CustomerA/CustomerABody"]
+layout_mode = 2
+show_percentage = false
+max_value = 100.0
+value = 74.0
+
+[node name="CustomerB" type="PanelContainer" parent="Customers"]
+custom_minimum_size = Vector2(0, 320)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_soft_card")
+
+[node name="CustomerBBody" type="VBoxContainer" parent="Customers/CustomerB"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="CustomerBName" type="Label" parent="Customers/CustomerB/CustomerBBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "02 · 双拼"
+
+[node name="CustomerBOrder" type="Label" parent="Customers/CustomerB/CustomerBBody"]
+layout_mode = 2
+size_flags_vertical = 3
+autowrap_mode = 3
+text = "酸甜 / 爆辣 / 双份"
+
+[node name="CustomerBPatience" type="ProgressBar" parent="Customers/CustomerB/CustomerBBody"]
+layout_mode = 2
+show_percentage = false
+max_value = 100.0
+value = 49.0
+
+[node name="CustomerC" type="PanelContainer" parent="Customers"]
+custom_minimum_size = Vector2(0, 320)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_soft_card")
+
+[node name="CustomerCBody" type="VBoxContainer" parent="Customers/CustomerC"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="CustomerCName" type="Label" parent="Customers/CustomerC/CustomerCBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "03 · 不要蛋"
+
+[node name="CustomerCOrder" type="Label" parent="Customers/CustomerC/CustomerCBody"]
+layout_mode = 2
+size_flags_vertical = 3
+autowrap_mode = 3
+text = "无蛋 / 无香菜 / 少醋"
+
+[node name="CustomerCPatience" type="ProgressBar" parent="Customers/CustomerC/CustomerCBody"]
+layout_mode = 2
+show_percentage = false
+max_value = 100.0
+value = 82.0
+
+[node name="ComboPanel" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(200, 320)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_cool_panel")
+
+[node name="ComboBody" type="VBoxContainer" parent="ComboPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ComboTitle" type="Label" parent="ComboPanel/ComboBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Combo 热区"
+
+[node name="ComboValue" type="Label" parent="ComboPanel/ComboBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.627451, 0.988235, 0.980392, 1)
+text = "x 18"
+
+[node name="ComboGauge" type="ProgressBar" parent="ComboPanel/ComboBody"]
+layout_mode = 2
+show_percentage = false
+max_value = 100.0
+value = 63.0
+
+[node name="ComboHint" type="Label" parent="ComboPanel/ComboBody"]
+layout_mode = 2
+autowrap_mode = 3
+text = "蓝火 / 加速"
