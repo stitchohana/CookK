@@ -49,9 +49,9 @@ content_margin_right = 14.0
 content_margin_bottom = 12.0
 
 [node name="IngredientStrip" type="HBoxContainer"]
-custom_minimum_size = Vector2(0, 136)
+custom_minimum_size = Vector2(0, 74)
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 8
 
 [node name="SausageCell" type="PanelContainer" parent="."]
 layout_mode = 2
@@ -64,13 +64,13 @@ theme_override_constants/separation = 8
 
 [node name="SausageTitle" type="Label" parent="SausageCell/SausageBody"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 18
 text = "烤肠"
 
 [node name="SausageDesc" type="Label" parent="SausageCell/SausageBody"]
 layout_mode = 2
 autowrap_mode = 3
-text = "飞肉"
+text = "点击"
 
 [node name="SausageBar" type="ProgressBar" parent="SausageCell/SausageBody"]
 layout_mode = 2
@@ -79,6 +79,7 @@ max_value = 100.0
 value = 72.0
 
 [node name="SausageSource" type="Label" parent="SausageCell/SausageBody"]
+visible = false
 layout_mode = 2
 text = "冰箱"
 
@@ -93,13 +94,13 @@ theme_override_constants/separation = 8
 
 [node name="TenderloinTitle" type="Label" parent="TenderloinCell/TenderloinBody"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 18
 text = "里脊"
 
 [node name="TenderloinDesc" type="Label" parent="TenderloinCell/TenderloinBody"]
 layout_mode = 2
 autowrap_mode = 3
-text = "飞肉"
+text = "点击"
 
 [node name="TenderloinBar" type="ProgressBar" parent="TenderloinCell/TenderloinBody"]
 layout_mode = 2
@@ -108,6 +109,7 @@ max_value = 100.0
 value = 65.0
 
 [node name="TenderloinSource" type="Label" parent="TenderloinCell/TenderloinBody"]
+visible = false
 layout_mode = 2
 text = "冰箱"
 
@@ -122,13 +124,13 @@ theme_override_constants/separation = 8
 
 [node name="PancakeTitle" type="Label" parent="PancakeCell/PancakeBody"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 18
 text = "面饼"
 
 [node name="PancakeDesc" type="Label" parent="PancakeCell/PancakeBody"]
 layout_mode = 2
 autowrap_mode = 3
-text = "下锅"
+text = "点击"
 
 [node name="PancakeBar" type="ProgressBar" parent="PancakeCell/PancakeBody"]
 layout_mode = 2
@@ -137,6 +139,7 @@ max_value = 100.0
 value = 81.0
 
 [node name="PancakeSource" type="Label" parent="PancakeCell/PancakeBody"]
+visible = false
 layout_mode = 2
 text = "冰箱"
 
@@ -151,13 +154,13 @@ theme_override_constants/separation = 8
 
 [node name="EggTitle" type="Label" parent="EggCell/EggBody"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 18
 text = "鸡蛋"
 
 [node name="EggDesc" type="Label" parent="EggCell/EggBody"]
 layout_mode = 2
 autowrap_mode = 3
-text = "补蛋 / 双黄"
+text = "点击"
 
 [node name="EggBar" type="ProgressBar" parent="EggCell/EggBody"]
 layout_mode = 2
@@ -166,6 +169,7 @@ max_value = 100.0
 value = 88.0
 
 [node name="EggSource" type="Label" parent="EggCell/EggBody"]
+visible = false
 layout_mode = 2
 text = "冰箱"
 
@@ -180,13 +184,13 @@ theme_override_constants/separation = 8
 
 [node name="OnionTitle" type="Label" parent="OnionCell/OnionBody"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 18
 text = "洋葱"
 
 [node name="OnionDesc" type="Label" parent="OnionCell/OnionBody"]
 layout_mode = 2
 autowrap_mode = 3
-text = "飞菜"
+text = "点击"
 
 [node name="OnionBar" type="ProgressBar" parent="OnionCell/OnionBody"]
 layout_mode = 2
@@ -195,6 +199,7 @@ max_value = 100.0
 value = 41.0
 
 [node name="OnionSource" type="Label" parent="OnionCell/OnionBody"]
+visible = false
 layout_mode = 2
 text = "菜板"
 
@@ -209,13 +214,13 @@ theme_override_constants/separation = 8
 
 [node name="LettuceTitle" type="Label" parent="LettuceCell/LettuceBody"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 18
 text = "生菜"
 
 [node name="LettuceDesc" type="Label" parent="LettuceCell/LettuceBody"]
 layout_mode = 2
 autowrap_mode = 3
-text = "飞菜"
+text = "点击"
 
 [node name="LettuceBar" type="ProgressBar" parent="LettuceCell/LettuceBody"]
 layout_mode = 2
@@ -224,5 +229,6 @@ max_value = 100.0
 value = 59.0
 
 [node name="LettuceSource" type="Label" parent="LettuceCell/LettuceBody"]
+visible = false
 layout_mode = 2
 text = "菜板"

@@ -107,7 +107,7 @@ size_flags_horizontal = 3
 [node name="StepLabel2" type="Label" parent="SafeArea/RootLayout/StepStrip/StepPill2"]
 layout_mode = 2
 horizontal_alignment = 1
-text = "翻面"
+text = "煎蛋"
 
 [node name="StepPill3" type="PanelContainer" parent="SafeArea/RootLayout/StepStrip"]
 layout_mode = 2
@@ -116,7 +116,7 @@ size_flags_horizontal = 3
 [node name="StepLabel3" type="Label" parent="SafeArea/RootLayout/StepStrip/StepPill3"]
 layout_mode = 2
 horizontal_alignment = 1
-text = "煎肉"
+text = "翻面"
 
 [node name="StepPill4" type="PanelContainer" parent="SafeArea/RootLayout/StepStrip"]
 layout_mode = 2
@@ -125,7 +125,7 @@ size_flags_horizontal = 3
 [node name="StepLabel4" type="Label" parent="SafeArea/RootLayout/StepStrip/StepPill4"]
 layout_mode = 2
 horizontal_alignment = 1
-text = "刷酱"
+text = "煎肉"
 
 [node name="StepPill5" type="PanelContainer" parent="SafeArea/RootLayout/StepStrip"]
 layout_mode = 2
@@ -134,7 +134,7 @@ size_flags_horizontal = 3
 [node name="StepLabel5" type="Label" parent="SafeArea/RootLayout/StepStrip/StepPill5"]
 layout_mode = 2
 horizontal_alignment = 1
-text = "加菜"
+text = "刷酱"
 
 [node name="StepPill6" type="PanelContainer" parent="SafeArea/RootLayout/StepStrip"]
 layout_mode = 2
@@ -143,7 +143,7 @@ size_flags_horizontal = 3
 [node name="StepLabel6" type="Label" parent="SafeArea/RootLayout/StepStrip/StepPill6"]
 layout_mode = 2
 horizontal_alignment = 1
-text = "切块"
+text = "加菜"
 
 [node name="StepPill7" type="PanelContainer" parent="SafeArea/RootLayout/StepStrip"]
 layout_mode = 2
@@ -152,7 +152,7 @@ size_flags_horizontal = 3
 [node name="StepLabel7" type="Label" parent="SafeArea/RootLayout/StepStrip/StepPill7"]
 layout_mode = 2
 horizontal_alignment = 1
-text = "备盒"
+text = "切块"
 
 [node name="StepPill8" type="PanelContainer" parent="SafeArea/RootLayout/StepStrip"]
 layout_mode = 2
@@ -161,13 +161,22 @@ size_flags_horizontal = 3
 [node name="StepLabel8" type="Label" parent="SafeArea/RootLayout/StepStrip/StepPill8"]
 layout_mode = 2
 horizontal_alignment = 1
-text = "装盒"
+text = "备盒"
 
 [node name="StepPill9" type="PanelContainer" parent="SafeArea/RootLayout/StepStrip"]
 layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="StepLabel9" type="Label" parent="SafeArea/RootLayout/StepStrip/StepPill9"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "装盒"
+
+[node name="StepPill10" type="PanelContainer" parent="SafeArea/RootLayout/StepStrip"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StepLabel10" type="Label" parent="SafeArea/RootLayout/StepStrip/StepPill10"]
 layout_mode = 2
 horizontal_alignment = 1
 text = "出餐"
@@ -214,7 +223,7 @@ text = "面饼"
 
 [node name="PancakeMeta" type="Label" parent="SafeArea/RootLayout/MainRow/LeftPanel/LeftBody/SourceGrid/PancakeCell/PancakeBody"]
 layout_mode = 2
-text = "拖拽"
+text = "点击"
 
 [node name="EggButton" type="Button" parent="SafeArea/RootLayout/MainRow/LeftPanel/LeftBody/SourceGrid"]
 custom_minimum_size = Vector2(0, 110)
@@ -320,7 +329,11 @@ text = "空锅"
 layout_mode = 2
 horizontal_alignment = 1
 theme_override_font_sizes/font_size = 20
-text = "拖拽 面饼"
+text = "点击 面饼"
+
+[node name="EggProgress" type="ProgressBar" parent="SafeArea/RootLayout/MainRow/CenterPanel/CenterBody/CookArena/PancakeSpot/PancakeSpotBody"]
+layout_mode = 2
+show_percentage = false
 
 [node name="CutCounter" type="Label" parent="SafeArea/RootLayout/MainRow/CenterPanel/CenterBody/CookArena/PancakeSpot/PancakeSpotBody"]
 layout_mode = 2
@@ -450,7 +463,7 @@ text = "甜醋"
 
 [node name="SweetSauceMeta" type="Label" parent="SafeArea/RootLayout/MainRow/RightPanel/RightBody/SauceRow/SweetSauceCell/SweetSauceBody"]
 layout_mode = 2
-text = "拖拽"
+text = "点击"
 
 [node name="HotSauceCell" type="PanelContainer" parent="SafeArea/RootLayout/MainRow/RightPanel/RightBody/SauceRow"]
 custom_minimum_size = Vector2(0, 110)
@@ -468,7 +481,7 @@ text = "爆辣"
 
 [node name="HotSauceMeta" type="Label" parent="SafeArea/RootLayout/MainRow/RightPanel/RightBody/SauceRow/HotSauceCell/HotSauceBody"]
 layout_mode = 2
-text = "拖拽"
+text = "点击"
 
 [node name="BoxButton" type="Button" parent="SafeArea/RootLayout/MainRow/RightPanel/RightBody"]
 custom_minimum_size = Vector2(0, 72)
@@ -604,4 +617,7 @@ vertical_alignment = 1
 text = "拖拽"
 
 [node name="MeatTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="EggTimer" type="Timer" parent="."]
 one_shot = true

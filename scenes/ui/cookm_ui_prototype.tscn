@@ -1,18 +1,16 @@
-[gd_scene format=3 uid="uid://bfdesotsk52wo"]
+[gd_scene load_steps=6 format=3 uid="uid://bfdesotsk52wo"]
 
 [ext_resource type="Theme" path="res://theme/cookm_ui_theme.tres" id="1_theme"]
 [ext_resource type="PackedScene" path="res://scenes/ui/modules/gameplay_page.tscn" id="2_gameplay"]
 [ext_resource type="PackedScene" path="res://scenes/ui/modules/upgrade_page.tscn" id="3_upgrade"]
 [ext_resource type="PackedScene" path="res://scenes/ui/modules/events_page.tscn" id="4_events"]
+[ext_resource type="Script" path="res://scripts/ui/cookm_ui_prototype.gd" id="5_script"]
 
 [node name="CookMUIPrototype" type="Control" unique_id=2036729891]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_right = 1600.0
+offset_bottom = 900.0
 theme = ExtResource("1_theme")
+script = ExtResource("5_script")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1612121840]
 layout_mode = 1
@@ -120,3 +118,28 @@ metadata/_tab_index = 1
 [node name="EventsAndResult" parent="SafeArea/RootLayout/ScreenTabs" unique_id=248829116 instance=ExtResource("4_events")]
 visible = false
 metadata/_tab_index = 2
+
+[node name="EggTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="MeatTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="DrinkTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="OrderAdvanceTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="DragGhost" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 132.0
+offset_bottom = 58.0
+mouse_filter = 2
+
+[node name="DragGhostLabel" type="Label" parent="DragGhost"]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "纸盒"

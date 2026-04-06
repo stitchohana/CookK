@@ -3,6 +3,7 @@ extends Control
 enum DemoStep {
 	PLACE_PANCAKE,
 	ADD_EGG,
+	COOK_EGG,
 	FLIP,
 	COOK_MEAT,
 	SAUCE,
@@ -17,6 +18,7 @@ enum DemoStep {
 const STEP_LABELS := [
 	"下锅",
 	"加蛋",
+	"煎蛋",
 	"翻面",
 	"煎肉",
 	"刷酱",
@@ -28,11 +30,12 @@ const STEP_LABELS := [
 ]
 
 const STEP_HINTS := [
-	"拖拽 面饼",
+	"点击 面饼",
 	"点击 鸡蛋",
+	"等待 定型 / 开煎",
 	"上滑 翻面 / 开煎",
 	"煎肉 入饼",
-	"拖拽 刷酱",
+	"点击 刷酱",
 	"点击 洋葱 生菜",
 	"狂点 切块",
 	"点击 纸盒",
@@ -47,8 +50,8 @@ const COLOR_DONE := Color(0.57, 0.96, 0.77, 1.0)
 const COLOR_DISABLED := Color(1.0, 1.0, 1.0, 0.45)
 const COLOR_BAD := Color(1.0, 0.47, 0.41, 1.0)
 
+const EGG_COOK_TIME := 0.9
 const MEAT_COOK_TIME := 1.2
-const SAUCE_DISTANCE_REQUIRED := 110.0
 const FLIP_DISTANCE_REQUIRED := -85.0
 const CUT_TARGET := 5
 const ORDER_MEATS := ["烤肠", "里脊"]
@@ -66,6 +69,7 @@ const VEGGIE_ORDER_LABEL := "双菜"
 	$SafeArea/RootLayout/StepStrip/StepPill7,
 	$SafeArea/RootLayout/StepStrip/StepPill8,
 	$SafeArea/RootLayout/StepStrip/StepPill9,
+	$SafeArea/RootLayout/StepStrip/StepPill10,
 ]
 
 @onready var step_labels: Array[Label] = [
@@ -79,6 +83,7 @@ const VEGGIE_ORDER_LABEL := "双菜"
 	$SafeArea/RootLayout/StepStrip/StepPill7/StepLabel7,
 	$SafeArea/RootLayout/StepStrip/StepPill8/StepLabel8,
 	$SafeArea/RootLayout/StepStrip/StepPill9/StepLabel9,
+	$SafeArea/RootLayout/StepStrip/StepPill10/StepLabel10,
 ]
 
 @onready var status_value: Label = $SafeArea/RootLayout/HeaderBar/TitleBlock/StatusValue
@@ -102,6 +107,7 @@ const VEGGIE_ORDER_LABEL := "双菜"
 @onready var pancake_spot: PanelContainer = $SafeArea/RootLayout/MainRow/CenterPanel/CenterBody/CookArena/PancakeSpot
 @onready var pancake_visual: Label = $SafeArea/RootLayout/MainRow/CenterPanel/CenterBody/CookArena/PancakeSpot/PancakeSpotBody/PancakeVisual
 @onready var pancake_state: Label = $SafeArea/RootLayout/MainRow/CenterPanel/CenterBody/CookArena/PancakeSpot/PancakeSpotBody/PancakeState
+@onready var egg_progress: ProgressBar = $SafeArea/RootLayout/MainRow/CenterPanel/CenterBody/CookArena/PancakeSpot/PancakeSpotBody/EggProgress
 @onready var cut_counter: Label = $SafeArea/RootLayout/MainRow/CenterPanel/CenterBody/CookArena/PancakeSpot/PancakeSpotBody/CutCounter
 
 @onready var sweet_sauce_cell: PanelContainer = $SafeArea/RootLayout/MainRow/RightPanel/RightBody/SauceRow/SweetSauceCell
@@ -119,6 +125,7 @@ const VEGGIE_ORDER_LABEL := "双菜"
 @onready var drag_ghost: PanelContainer = $DragGhost
 @onready var drag_label: Label = $DragGhost/DragGhostLabel
 @onready var meat_timer: Timer = $MeatTimer
+@onready var egg_timer: Timer = $EggTimer
 @onready var finish_overlay: Control = $FinishOverlay
 @onready var finish_title: Label = $FinishOverlay/OverlayMargin/FinishCard/FinishBody/FinishTitle
 @onready var finish_order: Label = $FinishOverlay/OverlayMargin/FinishCard/FinishBody/FinishOrder
@@ -130,11 +137,14 @@ var rng := RandomNumberGenerator.new()
 var current_step: DemoStep = DemoStep.PLACE_PANCAKE
 var dragging_type := ""
 var drag_distance := 0.0
+var egg_elapsed := 0.0
 var meat_elapsed := 0.0
 var order_meat := ORDER_MEATS[0]
 var order_sauce := ORDER_SAUCES[0]
 var selected_meat := ""
 var selected_sauce := ""
+var egg_cooking := false
+var egg_ready := false
 var meat_cooking := false
 var meat_ready := false
 var pancake_placed := false
@@ -162,16 +172,20 @@ func _ready() -> void:
 	lettuce_button.pressed.connect(_on_lettuce_pressed)
 	box_button.pressed.connect(_on_box_pressed)
 	meat_ready_button.pressed.connect(_on_meat_ready_pressed)
+	egg_timer.timeout.connect(_on_egg_timer_timeout)
 	meat_timer.timeout.connect(_on_meat_timer_timeout)
 	pancake_spot.gui_input.connect(_on_pancake_spot_gui_input)
-	pancake_cell.gui_input.connect(_on_drag_source_gui_input.bind("pancake"))
-	sweet_sauce_cell.gui_input.connect(_on_drag_source_gui_input.bind("sweet_sauce"))
-	hot_sauce_cell.gui_input.connect(_on_drag_source_gui_input.bind("hot_sauce"))
+	pancake_cell.gui_input.connect(_on_pancake_cell_gui_input)
+	sweet_sauce_cell.gui_input.connect(_on_sauce_cell_gui_input.bind("sweet_sauce"))
+	hot_sauce_cell.gui_input.connect(_on_sauce_cell_gui_input.bind("hot_sauce"))
 	packaged_box_source.gui_input.connect(_on_drag_source_gui_input.bind("packaged_box"))
 	drag_ghost.visible = false
 	_reset_demo()
 
 func _process(delta: float) -> void:
+	if egg_cooking:
+		egg_elapsed += delta
+		egg_progress.value = minf(100.0, egg_elapsed / EGG_COOK_TIME * 100.0)
 	if meat_cooking:
 		meat_elapsed += delta
 		meat_progress.value = minf(100.0, meat_elapsed / MEAT_COOK_TIME * 100.0)
@@ -191,9 +205,12 @@ func _reset_demo() -> void:
 	current_step = DemoStep.PLACE_PANCAKE
 	dragging_type = ""
 	drag_distance = 0.0
+	egg_elapsed = 0.0
 	meat_elapsed = 0.0
 	selected_meat = ""
 	selected_sauce = ""
+	egg_cooking = false
+	egg_ready = false
 	meat_cooking = false
 	meat_ready = false
 	pancake_placed = false
@@ -209,11 +226,32 @@ func _reset_demo() -> void:
 	served = false
 	flip_drag_start = INF
 	last_action = "待命"
+	egg_timer.stop()
 	meat_timer.stop()
+	egg_progress.value = 0.0
 	meat_progress.value = 0.0
 	drag_ghost.visible = false
 	finish_overlay.visible = false
 	_update_ui()
+
+func _on_pancake_cell_gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		if current_step != DemoStep.PLACE_PANCAKE:
+			return
+		pancake_placed = true
+		current_step = DemoStep.ADD_EGG
+		last_action = "下锅"
+		_update_ui()
+
+func _on_sauce_cell_gui_input(event: InputEvent, sauce_type: String) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		if current_step != DemoStep.SAUCE:
+			return
+		selected_sauce = _sauce_name_for(sauce_type)
+		sauce_done = true
+		current_step = DemoStep.VEGGIES
+		last_action = selected_sauce
+		_update_ui()
 
 func _on_drag_source_gui_input(event: InputEvent, drag_type: String) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
@@ -229,19 +267,6 @@ func _finish_drag(mouse_position: Vector2) -> void:
 	var dropped := false
 
 	match dragging_type:
-		"pancake":
-			if current_step == DemoStep.PLACE_PANCAKE and pancake_spot.get_global_rect().has_point(mouse_position):
-				pancake_placed = true
-				current_step = DemoStep.ADD_EGG
-				last_action = "下锅"
-				dropped = true
-		"sweet_sauce", "hot_sauce":
-			if current_step == DemoStep.SAUCE and pancake_spot.get_global_rect().has_point(mouse_position) and drag_distance >= SAUCE_DISTANCE_REQUIRED:
-				selected_sauce = _sauce_name_for(dragging_type)
-				sauce_done = true
-				current_step = DemoStep.VEGGIES
-				last_action = selected_sauce
-				dropped = true
 		"packaged_box":
 			if current_step == DemoStep.SERVE and serve_target.get_global_rect().has_point(mouse_position):
 				served = true
@@ -259,8 +284,21 @@ func _on_egg_pressed() -> void:
 	if current_step != DemoStep.ADD_EGG:
 		return
 	egg_added = true
-	current_step = DemoStep.FLIP
+	egg_cooking = true
+	egg_ready = false
+	egg_elapsed = 0.0
+	egg_progress.value = 0.0
+	current_step = DemoStep.COOK_EGG
 	last_action = "加蛋"
+	egg_timer.start(EGG_COOK_TIME)
+	_update_ui()
+
+func _on_egg_timer_timeout() -> void:
+	egg_cooking = false
+	egg_ready = true
+	egg_progress.value = 100.0
+	current_step = DemoStep.FLIP
+	last_action = "定型"
 	_update_ui()
 
 func _on_sausage_pressed() -> void:
@@ -270,7 +308,7 @@ func _on_tenderloin_pressed() -> void:
 	_start_meat("里脊")
 
 func _start_meat(meat_name: String) -> void:
-	if current_step not in [DemoStep.FLIP, DemoStep.COOK_MEAT] or meat_cooking or meat_ready or meat_added:
+	if current_step not in [DemoStep.COOK_EGG, DemoStep.FLIP, DemoStep.COOK_MEAT] or meat_cooking or meat_ready or meat_added:
 		return
 	selected_meat = meat_name
 	meat_cooking = true
@@ -330,13 +368,13 @@ func _on_pancake_spot_gui_input(event: InputEvent) -> void:
 			if event.pressed:
 				flip_drag_start = event.position.y
 			else:
-					if flip_drag_start != INF and event.position.y - flip_drag_start <= FLIP_DISTANCE_REQUIRED:
-						flipped = true
-						current_step = DemoStep.COOK_MEAT
-						last_action = "翻面"
-						_update_ui()
-					flip_drag_start = INF
-		return
+				if flip_drag_start != INF and event.position.y - flip_drag_start <= FLIP_DISTANCE_REQUIRED:
+					flipped = true
+					current_step = DemoStep.COOK_MEAT
+					last_action = "翻面"
+					_update_ui()
+				flip_drag_start = INF
+			return
 
 	if current_step == DemoStep.CUT:
 		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
@@ -375,8 +413,8 @@ func _update_ui() -> void:
 			label.modulate = Color.WHITE
 
 	egg_button.disabled = current_step != DemoStep.ADD_EGG
-	sausage_button.disabled = current_step not in [DemoStep.FLIP, DemoStep.COOK_MEAT] or meat_cooking or meat_ready or meat_added
-	tenderloin_button.disabled = current_step not in [DemoStep.FLIP, DemoStep.COOK_MEAT] or meat_cooking or meat_ready or meat_added
+	sausage_button.disabled = current_step not in [DemoStep.COOK_EGG, DemoStep.FLIP, DemoStep.COOK_MEAT] or meat_cooking or meat_ready or meat_added
+	tenderloin_button.disabled = current_step not in [DemoStep.COOK_EGG, DemoStep.FLIP, DemoStep.COOK_MEAT] or meat_cooking or meat_ready or meat_added
 	onion_button.disabled = current_step != DemoStep.VEGGIES or onion_added
 	lettuce_button.disabled = current_step != DemoStep.VEGGIES or lettuce_added
 	box_button.disabled = current_step != DemoStep.PREP_BOX
@@ -387,6 +425,7 @@ func _update_ui() -> void:
 	meat_ready_button.text = "%s / 入饼" % selected_meat if not selected_meat.is_empty() else "入饼"
 	pancake_visual.text = _pancake_visual_text()
 	pancake_state.text = _pancake_state_text()
+	egg_progress.visible = egg_added and not flipped
 	cut_counter.text = "切块 %d / %d" % [cut_count, CUT_TARGET]
 	serve_state.text = "完成" if served else ("拖出餐" if current_step == DemoStep.SERVE else "待出餐")
 	packaged_box_label.text = "冷面盒" if packaged else "空盒"
@@ -404,8 +443,8 @@ func _update_ui() -> void:
 	order_judge_value.modulate = _judge_color()
 
 	_set_focus(pancake_cell, current_step == DemoStep.PLACE_PANCAKE, pancake_placed)
-	_set_focus(pancake_spot, current_step in [DemoStep.FLIP, DemoStep.CUT, DemoStep.PACKAGE], current_step > DemoStep.PACKAGE or packaged)
-	_set_focus(meat_panel, current_step in [DemoStep.FLIP, DemoStep.COOK_MEAT], meat_added)
+	_set_focus(pancake_spot, current_step in [DemoStep.COOK_EGG, DemoStep.FLIP, DemoStep.CUT, DemoStep.PACKAGE], current_step > DemoStep.PACKAGE or packaged)
+	_set_focus(meat_panel, current_step in [DemoStep.COOK_EGG, DemoStep.FLIP, DemoStep.COOK_MEAT], meat_added)
 	_set_focus(sweet_sauce_cell, current_step == DemoStep.SAUCE, sauce_done)
 	_set_focus(hot_sauce_cell, current_step == DemoStep.SAUCE, sauce_done)
 	_set_focus(packaged_box_source, current_step == DemoStep.SERVE, served)
@@ -421,10 +460,6 @@ func _set_focus(control: Control, active: bool, done: bool) -> void:
 
 func _can_start_drag(drag_type: String) -> bool:
 	match drag_type:
-		"pancake":
-			return current_step == DemoStep.PLACE_PANCAKE
-		"sweet_sauce", "hot_sauce":
-			return current_step == DemoStep.SAUCE
 		"packaged_box":
 			return current_step == DemoStep.SERVE and packaged
 		_:
@@ -526,6 +561,8 @@ func _pancake_visual_text() -> String:
 		return "入肉"
 	if flipped:
 		return "翻面"
+	if egg_ready:
+		return "定型"
 	if egg_added:
 		return "蛋饼"
 	if pancake_placed:

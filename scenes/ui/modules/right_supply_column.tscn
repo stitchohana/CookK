@@ -49,39 +49,39 @@ content_margin_right = 16.0
 content_margin_bottom = 12.0
 
 [node name="RightSupplyColumn" type="VBoxContainer"]
-custom_minimum_size = Vector2(240, 0)
+custom_minimum_size = Vector2(196, 0)
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 8
 
 [node name="SauceBucketsTitle" type="Label" parent="."]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "红黑双色酱料桶"
+theme_override_font_sizes/font_size = 18
+text = "酱料"
 
 [node name="SauceCells" type="HBoxContainer" parent="."]
-custom_minimum_size = Vector2(0, 170)
+custom_minimum_size = Vector2(0, 88)
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 10
 
 [node name="SauceCellSweet" type="PanelContainer" parent="SauceCells"]
-custom_minimum_size = Vector2(0, 150)
+custom_minimum_size = Vector2(0, 74)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_hot_panel")
 
 [node name="SauceCellSweetBody" type="VBoxContainer" parent="SauceCells/SauceCellSweet"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
 [node name="SauceCellSweetTitle" type="Label" parent="SauceCells/SauceCellSweet/SauceCellSweetBody"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 16
 text = "甜醋桶"
 
 [node name="SauceCellSweetText" type="Label" parent="SauceCells/SauceCellSweet/SauceCellSweetBody"]
 layout_mode = 2
 autowrap_mode = 3
-text = "酸甜 / 见底"
+text = "点击"
 
 [node name="SauceCellSweetBar" type="ProgressBar" parent="SauceCells/SauceCellSweet/SauceCellSweetBody"]
 layout_mode = 2
@@ -90,24 +90,24 @@ max_value = 100.0
 value = 58.0
 
 [node name="SauceCellHot" type="PanelContainer" parent="SauceCells"]
-custom_minimum_size = Vector2(0, 150)
+custom_minimum_size = Vector2(0, 74)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_hot_panel")
 
 [node name="SauceCellHotBody" type="VBoxContainer" parent="SauceCells/SauceCellHot"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
 [node name="SauceCellHotTitle" type="Label" parent="SauceCells/SauceCellHot/SauceCellHotBody"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 16
 text = "爆辣桶"
 
 [node name="SauceCellHotText" type="Label" parent="SauceCells/SauceCellHot/SauceCellHotBody"]
 layout_mode = 2
 autowrap_mode = 3
-text = "爆辣 / 告急"
+text = "点击"
 
 [node name="SauceCellHotBar" type="ProgressBar" parent="SauceCells/SauceCellHot/SauceCellHotBody"]
 layout_mode = 2
@@ -116,48 +116,56 @@ max_value = 100.0
 value = 31.0
 
 [node name="SauceHint" type="Label" parent="."]
+visible = false
 layout_mode = 2
-text = "酱料袋 / 3 次"
+text = "待刷酱"
 
 [node name="PaperBoxes" type="PanelContainer" parent="."]
-custom_minimum_size = Vector2(0, 130)
+custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_cool_panel")
 
 [node name="PaperBoxesBody" type="VBoxContainer" parent="PaperBoxes"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 4
 
 [node name="PaperBoxesTitle" type="Label" parent="PaperBoxes/PaperBoxesBody"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "纸盒堆"
+theme_override_font_sizes/font_size = 16
+text = "纸盒"
 
 [node name="PaperBoxesDesc" type="Label" parent="PaperBoxes/PaperBoxesBody"]
+visible = false
 layout_mode = 2
 autowrap_mode = 3
-text = "弹盒 / 装盒"
+text = "纸盒"
+
+[node name="PaperBoxesButton" type="Button" parent="PaperBoxes/PaperBoxesBody"]
+layout_mode = 2
+text = "备盒"
 
 [node name="ChoppingBoard" type="PanelContainer" parent="."]
-custom_minimum_size = Vector2(0, 190)
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_soft_card")
 
 [node name="ChoppingBoardBody" type="VBoxContainer" parent="ChoppingBoard"]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 4
 
 [node name="ChoppingBoardTitle" type="Label" parent="ChoppingBoard/ChoppingBoardBody"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "右侧菜板"
+theme_override_font_sizes/font_size = 16
+text = "菜板"
 
 [node name="ChoppingBoardText" type="Label" parent="ChoppingBoard/ChoppingBoardBody"]
+visible = false
 layout_mode = 2
 autowrap_mode = 3
 text = "洋葱 / 生菜"
 
 [node name="VegStock" type="GridContainer" parent="ChoppingBoard/ChoppingBoardBody"]
+visible = false
 layout_mode = 2
 columns = 2
 theme_override_constants/h_separation = 10

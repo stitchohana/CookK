@@ -49,47 +49,48 @@ corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
 [node name="LeftSupplyColumn" type="VBoxContainer" unique_id=719636031]
-custom_minimum_size = Vector2(210, 0)
-theme_override_constants/separation = 14
+custom_minimum_size = Vector2(180, 0)
+theme_override_constants/separation = 8
 
 [node name="DrinkMachineSection" type="VBoxContainer" parent="." unique_id=357335374]
-custom_minimum_size = Vector2(0, 220)
+custom_minimum_size = Vector2(0, 118)
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 8
 
 [node name="DrinkMachineTitle" type="Label" parent="DrinkMachineSection" unique_id=929914803]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "自动饮料机"
+theme_override_font_sizes/font_size = 18
+text = "饮料机"
 
 [node name="DrinkMachineText" type="Label" parent="DrinkMachineSection" unique_id=1207148894]
+visible = false
 layout_mode = 2
 text = "大窑 / 酸梅汤"
 autowrap_mode = 3
 
 [node name="DrinkMachineCells" type="HBoxContainer" parent="DrinkMachineSection"]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 10
 
 [node name="DrinkCellDayao" type="PanelContainer" parent="DrinkMachineSection/DrinkMachineCells"]
-custom_minimum_size = Vector2(0, 150)
+custom_minimum_size = Vector2(0, 82)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_soft_card")
 
 [node name="DrinkCellDayaoBody" type="VBoxContainer" parent="DrinkMachineSection/DrinkMachineCells/DrinkCellDayao"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
 [node name="DrinkCellDayaoTitle" type="Label" parent="DrinkMachineSection/DrinkMachineCells/DrinkCellDayao/DrinkCellDayaoBody"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 16
 text = "大窑"
 
 [node name="DrinkCellDayaoText" type="Label" parent="DrinkMachineSection/DrinkMachineCells/DrinkCellDayao/DrinkCellDayaoBody"]
 layout_mode = 2
 autowrap_mode = 3
-text = "接杯 / 取杯"
+text = "点击"
 
 [node name="DrinkCellDayaoBar" type="ProgressBar" parent="DrinkMachineSection/DrinkMachineCells/DrinkCellDayao/DrinkCellDayaoBody"]
 layout_mode = 2
@@ -97,24 +98,24 @@ show_percentage = false
 value = 54.0
 
 [node name="DrinkCellSuanmei" type="PanelContainer" parent="DrinkMachineSection/DrinkMachineCells"]
-custom_minimum_size = Vector2(0, 150)
+custom_minimum_size = Vector2(0, 82)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_soft_card")
 
 [node name="DrinkCellSuanmeiBody" type="VBoxContainer" parent="DrinkMachineSection/DrinkMachineCells/DrinkCellSuanmei"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
 [node name="DrinkCellSuanmeiTitle" type="Label" parent="DrinkMachineSection/DrinkMachineCells/DrinkCellSuanmei/DrinkCellSuanmeiBody"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 16
 text = "酸梅汤"
 
 [node name="DrinkCellSuanmeiText" type="Label" parent="DrinkMachineSection/DrinkMachineCells/DrinkCellSuanmei/DrinkCellSuanmeiBody"]
 layout_mode = 2
 autowrap_mode = 3
-text = "接杯 / 取杯"
+text = "点击"
 
 [node name="DrinkCellSuanmeiBar" type="ProgressBar" parent="DrinkMachineSection/DrinkMachineCells/DrinkCellSuanmei/DrinkCellSuanmeiBody"]
 layout_mode = 2
@@ -122,7 +123,8 @@ show_percentage = false
 value = 32.0
 
 [node name="LeftDuty" type="PanelContainer" parent="." unique_id=1177109278]
-custom_minimum_size = Vector2(0, 140)
+visible = false
+custom_minimum_size = Vector2(0, 88)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_danger_strip")
 
@@ -132,7 +134,7 @@ theme_override_constants/separation = 8
 
 [node name="LeftDutyTitle" type="Label" parent="LeftDuty/LeftDutyBody" unique_id=919163550]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 18
 text = "左侧职责"
 
 [node name="LeftDutyText" type="Label" parent="LeftDuty/LeftDutyBody" unique_id=1778445718]
@@ -141,25 +143,26 @@ text = "补货 / 接杯"
 autowrap_mode = 3
 
 [node name="FridgePanel" type="PanelContainer" parent="." unique_id=1000311745]
-custom_minimum_size = Vector2(0, 220)
+custom_minimum_size = Vector2(0, 92)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_cool_panel")
 
 [node name="FridgeBody" type="VBoxContainer" parent="FridgePanel" unique_id=1396492026]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 8
 
 [node name="FridgeTitle" type="Label" parent="FridgePanel/FridgeBody" unique_id=980020533]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 18
 text = "冰箱补给站"
 
 [node name="FridgeText" type="Label" parent="FridgePanel/FridgeBody" unique_id=1934900089]
 layout_mode = 2
-text = "烤肠 / 里脊 / 面饼 / 鸡蛋"
+text = "肉 / 饼 / 蛋"
 autowrap_mode = 3
 
 [node name="FridgeStock" type="GridContainer" parent="FridgePanel/FridgeBody" unique_id=127726382]
+visible = false
 layout_mode = 2
 theme_override_constants/h_separation = 10
 theme_override_constants/v_separation = 6

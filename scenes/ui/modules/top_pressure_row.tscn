@@ -49,28 +49,28 @@ content_margin_right = 16.0
 content_margin_bottom = 12.0
 
 [node name="TopPressureRow" type="HBoxContainer"]
-custom_minimum_size = Vector2(0, 360)
+custom_minimum_size = Vector2(0, 188)
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 10
 
 [node name="CashDesk" type="PanelContainer" parent="."]
-custom_minimum_size = Vector2(200, 320)
+custom_minimum_size = Vector2(142, 164)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_hot_panel")
 
 [node name="CashDeskBody" type="VBoxContainer" parent="CashDesk"]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 8
 
 [node name="CashDeskTitle" type="Label" parent="CashDesk/CashDeskBody"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 18
 text = "收银台"
 
 [node name="CashDeskValue" type="Label" parent="CashDesk/CashDeskBody"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 22
 theme_override_colors/font_color = Color(1, 0.894118, 0.556863, 1)
 text = "¥ 1,286"
 
@@ -84,10 +84,10 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 size_flags_stretch_ratio = 1.5
-theme_override_constants/separation = 12
+theme_override_constants/separation = 10
 
 [node name="CustomerA" type="PanelContainer" parent="Customers"]
-custom_minimum_size = Vector2(0, 320)
+custom_minimum_size = Vector2(0, 164)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -96,11 +96,11 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_soft_card")
 [node name="CustomerABody" type="VBoxContainer" parent="Customers/CustomerA"]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
 [node name="CustomerAName" type="Label" parent="Customers/CustomerA/CustomerABody"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 18
 text = "01 · 嗜辣"
 
 [node name="CustomerAOrder" type="Label" parent="Customers/CustomerA/CustomerABody"]
@@ -116,7 +116,7 @@ max_value = 100.0
 value = 74.0
 
 [node name="CustomerB" type="PanelContainer" parent="Customers"]
-custom_minimum_size = Vector2(0, 320)
+custom_minimum_size = Vector2(0, 164)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -125,11 +125,11 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_soft_card")
 [node name="CustomerBBody" type="VBoxContainer" parent="Customers/CustomerB"]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
 [node name="CustomerBName" type="Label" parent="Customers/CustomerB/CustomerBBody"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 18
 text = "02 · 双拼"
 
 [node name="CustomerBOrder" type="Label" parent="Customers/CustomerB/CustomerBBody"]
@@ -145,7 +145,7 @@ max_value = 100.0
 value = 49.0
 
 [node name="CustomerC" type="PanelContainer" parent="Customers"]
-custom_minimum_size = Vector2(0, 320)
+custom_minimum_size = Vector2(0, 164)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -154,11 +154,11 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_soft_card")
 [node name="CustomerCBody" type="VBoxContainer" parent="Customers/CustomerC"]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
 [node name="CustomerCName" type="Label" parent="Customers/CustomerC/CustomerCBody"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 18
 text = "03 · 不要蛋"
 
 [node name="CustomerCOrder" type="Label" parent="Customers/CustomerC/CustomerCBody"]
@@ -174,25 +174,25 @@ max_value = 100.0
 value = 82.0
 
 [node name="ComboPanel" type="PanelContainer" parent="."]
-custom_minimum_size = Vector2(200, 320)
+custom_minimum_size = Vector2(142, 164)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_cool_panel")
 
 [node name="ComboBody" type="VBoxContainer" parent="ComboPanel"]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 8
 
 [node name="ComboTitle" type="Label" parent="ComboPanel/ComboBody"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "Combo 热区"
+theme_override_font_sizes/font_size = 18
+text = "纸盒区"
 
 [node name="ComboValue" type="Label" parent="ComboPanel/ComboBody"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 22
 theme_override_colors/font_color = Color(0.627451, 0.988235, 0.980392, 1)
-text = "x 18"
+text = "待放盒"
 
 [node name="ComboGauge" type="ProgressBar" parent="ComboPanel/ComboBody"]
 layout_mode = 2
@@ -203,4 +203,4 @@ value = 63.0
 [node name="ComboHint" type="Label" parent="ComboPanel/ComboBody"]
 layout_mode = 2
 autowrap_mode = 3
-text = "蓝火 / 加速"
+text = "纸盒堆"

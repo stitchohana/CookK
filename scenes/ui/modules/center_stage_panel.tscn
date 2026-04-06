@@ -63,7 +63,7 @@ theme_override_constants/separation = 16
 [node name="IronStageTitle" type="Label" parent="IronStageBody" unique_id=640834981]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
-text = "中央大铁板"
+text = "中央铁板"
 
 [node name="IronZones" type="HBoxContainer" parent="IronStageBody" unique_id=1757834843]
 layout_mode = 2
@@ -82,30 +82,29 @@ theme_override_constants/separation = 10
 [node name="MeatZoneHotTitle" type="Label" parent="IronStageBody/IronZones/MeatZoneHot/MeatZoneHotBody" unique_id=1574332386]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "左侧煎肉副区"
+text = "煎肉区"
 
 [node name="MeatZoneHotDesc" type="Label" parent="IronStageBody/IronZones/MeatZoneHot/MeatZoneHotBody" unique_id=243127829]
 layout_mode = 2
-text = "飞肉 / 回饼"
+text = "点击 肉格"
 autowrap_mode = 3
 
 [node name="MeatStatusA" type="Label" parent="IronStageBody/IronZones/MeatZoneHot/MeatZoneHotBody" unique_id=48008087]
 layout_mode = 2
-text = "烤肠 / 熟"
+text = "待煎"
 
 [node name="MeatStatusBarA" type="ProgressBar" parent="IronStageBody/IronZones/MeatZoneHot/MeatZoneHotBody" unique_id=283703162]
 layout_mode = 2
-value = 83.0
+value = 0.0
 show_percentage = false
 
-[node name="MeatStatusB" type="Label" parent="IronStageBody/IronZones/MeatZoneHot/MeatZoneHotBody" unique_id=269106802]
+[node name="MeatActionHint" type="Label" parent="IronStageBody/IronZones/MeatZoneHot/MeatZoneHotBody" unique_id=269106802]
 layout_mode = 2
-text = "里脊 / 温"
+text = "待起锅"
 
-[node name="MeatStatusBarB" type="ProgressBar" parent="IronStageBody/IronZones/MeatZoneHot/MeatZoneHotBody" unique_id=17684349]
+[node name="MeatReadyButton" type="Button" parent="IronStageBody/IronZones/MeatZoneHot/MeatZoneHotBody" unique_id=17684349]
 layout_mode = 2
-value = 56.0
-show_percentage = false
+text = "入饼"
 
 [node name="PancakeZone" type="PanelContainer" parent="IronStageBody/IronZones" unique_id=1023209701]
 layout_mode = 2
@@ -119,19 +118,30 @@ theme_override_constants/separation = 10
 [node name="PancakeZoneTitle" type="Label" parent="IronStageBody/IronZones/PancakeZone/PancakeZoneBody" unique_id=2105429050]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "右侧面饼主区"
+text = "面饼区"
 
 [node name="PancakeZoneDesc" type="Label" parent="IronStageBody/IronZones/PancakeZone/PancakeZoneBody" unique_id=1879927213]
 layout_mode = 2
-text = "下锅 / 加蛋 / 翻面 / 刷酱 / 加菜 / 切块 / 装盒"
+text = "点击面饼 / 点击鸡蛋 / 上滑翻面"
 autowrap_mode = 3
 
 [node name="PancakeState" type="Label" parent="IronStageBody/IronZones/PancakeZone/PancakeZoneBody" unique_id=1285385538]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.988235, 0.8, 0.509804, 1)
-text = "翻面 / 待刷酱"
+text = "待下锅"
+
+[node name="EggProgress" type="ProgressBar" parent="IronStageBody/IronZones/PancakeZone/PancakeZoneBody"]
+visible = false
+layout_mode = 2
+value = 0.0
+show_percentage = false
 
 [node name="PancakeStageBar" type="ProgressBar" parent="IronStageBody/IronZones/PancakeZone/PancakeZoneBody" unique_id=1525532765]
 layout_mode = 2
-value = 66.0
+value = 0.0
 show_percentage = false
+
+[node name="CutCounter" type="Label" parent="IronStageBody/IronZones/PancakeZone/PancakeZoneBody"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "切块 0 / 5"
